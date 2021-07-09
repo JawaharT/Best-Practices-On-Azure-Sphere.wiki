@@ -26,6 +26,7 @@ Azure Sphere is a high-level embedded system platform developed by Microsoft for
 # Operating System
 
 ![OS Layers](media/azure-sphere-os-layers.png)
+
 Microsoft manages security updates, so developers only must focus on building the system.
 
 
