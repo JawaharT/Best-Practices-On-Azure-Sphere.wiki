@@ -5,7 +5,7 @@
 Azure Sphere is a high-level embedded system platform developed by Microsoft for IOT development. The platform is built on a security first approach, the Azure Sphere components are explained:
 
 - Microcontroller  unit (MCU)
-- Security Service fir Authentication, Update, and Failure Reporting
+- Security Service for Authentication, Update, and Failure Reporting
 - Operating System
 
 
