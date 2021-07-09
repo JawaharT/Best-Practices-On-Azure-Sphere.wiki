@@ -4,29 +4,28 @@
 
 Azure Sphere is a high-level embedded system platform developed by Microsoft for IOT development. The platform is built on a security first approach, the Azure Sphere components are explained:
 
-- **Microcontroller  unit (MCU)
-- **Security Service fir Authentication, Update, and Failure Reporting
-- **Operating System
+- Microcontroller  unit (MCU)
+- Security Service fir Authentication, Update, and Failure Reporting
+- Operating System
 
 
 # MCU Architecture
 
 ![MCU Architecture]()
 
-- **Pluton for the security subsystem
-- **Application Processor: ARM Cortex-A for low power use, such as running the OS
-- **16MB of Flash Memory
-- **Greater than 4MB of SRAM
-- **Wi-Fi connectivity for cloud support
-- **ARM Cortex-M for real-time processing
-- **I/O firewalls separating each component
-- **Multiplexed I/O for hardware connected via Grove or Click Connectors
-
+- Pluton for the security subsystem
+- Application Processor: ARM Cortex-A for low power use, such as running the OS
+- 16MB of Flash Memory
+- Greater than 4MB of SRAM
+- Wi-Fi connectivity for cloud support
+- ARM Cortex-M for real-time processing
+- I/O firewalls separating each component
+- Multiplexed I/O for hardware connected via Grove or Click Connectors
 
 # Operating System
 
 ![OS Layers]()
-Microsoft manages security updates so developers only must focus on building the system.
+Microsoft manages security updates, so developers only must focus on building the system.
 
 
 # What are the different boards available on the Azure Sphere Platform?
