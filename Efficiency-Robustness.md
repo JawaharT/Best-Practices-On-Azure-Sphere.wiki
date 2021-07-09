@@ -7,7 +7,7 @@ Example 1: Represent an array as a pointer
 
 Non-ideal Way:
 
-```json
+```c
 int main(){
     int *size = 5;
     int *general_array[size];
@@ -23,7 +23,7 @@ int main(){
 
 Ideal Way is to Fix general_array initialisation without using a pointer:
 
-```json
+```c
 int main(){
     int size = 5; 
     int general_array[size]; 
@@ -50,7 +50,7 @@ Example 2: De-referencing value of a pointer after it has been freed from heap
 
 Non-ideal way:
 
-```json
+```c
 void main(void){
     int *number = (int*)malloc(sizeof(int));
 
@@ -68,7 +68,7 @@ void main(void){
 
 Ideal Way:
 
-```json
+```c
 if (number != NULL){
     free(number);
     Number = NULL;
@@ -90,7 +90,7 @@ Example 3: Minimise loop calculations
 
 Non-ideal way:
 
-```json
+```c
 void main(void){
     int size = 250;
     int arr[size];
@@ -104,7 +104,7 @@ void main(void){
 
 Ideal Way:
 
-```json
+```c
 void main(void){
     int size = 250
     int arr[size];
@@ -127,7 +127,7 @@ In embedded C it is better to poll for external hardware than to use interrupts 
 
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
-```json
+```c
 // Poll time set in milliseconds
 struct timespec buttonPressCheckPeriod = {0, 1000000};
 
