@@ -1,17 +1,17 @@
 ## What is an Azure Sphere?
 
-![Azure Sphere Platform Components]()
+![Azure Sphere Platform Components](media/azure-sphere-components.png)
 
 Azure Sphere is a high-level embedded system platform developed by Microsoft for IOT development. The platform is built on a security first approach, the Azure Sphere components are explained:
 
 - Microcontroller  unit (MCU)
-- Security Service fir Authentication, Update, and Failure Reporting
+- Security Service for Authentication, Update, and Failure Reporting
 - Operating System
 
 
 # MCU Architecture
 
-![MCU Architecture]()
+![MCU Architecture](media/azure-sphere-mt3620-soc.png)
 
 - Pluton for the security subsystem
 - Application Processor: ARM Cortex-A for low power use, such as running the OS
@@ -24,12 +24,15 @@ Azure Sphere is a high-level embedded system platform developed by Microsoft for
 
 # Operating System
 
-![OS Layers]()
+![OS Layers](media/azure-sphere-os-layers.png)
 Microsoft manages security updates, so developers only must focus on building the system.
 
 
 # What are the different boards available on the Azure Sphere Platform?
 There are multiple different PCB boards available to get started such as Version 1 and 2 of the AVNET MT3620 SOC as well as the two types of development boards.
+![MT3620 Starter Kit](media/azure-sphere-mt3620-soc.png)
+![Dev Board](media/azure-sphere-big-dev-board.png)
+![Mini Deb Baord](media/azure-mini-dev-board-.png)
 
 
 # How to set up an Azure Sphere?
