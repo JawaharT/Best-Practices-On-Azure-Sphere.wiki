@@ -32,9 +32,10 @@ Microsoft manages security updates, so developers only must focus on building th
 # What are the different boards available on the Azure Sphere Platform?
 
 There are multiple different PCB boards available to get started such as Version 1 and 2 of the AVNET MT3620 SOC as well as the two types of development boards.
+
 ![MT3620 Starter Kit](media/azure-sphere-mt3620-soc.png)
 ![Dev Board](media/azure-sphere-big-dev-board.png)
-![Mini Deb Baord](media/azure-sphere-mini-dev-board.png)
+![Mini Dev Baord](media/azure-sphere-mini-dev-board.png)
 
 
 # How to set up an Azure Sphere?
