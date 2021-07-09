@@ -1,1 +1,1 @@
-# Azure Sphere Embedded Systems Basics and Best Practice
+Azure Sphere Embedded Systems Basics and Best Practice
