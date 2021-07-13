@@ -16,7 +16,7 @@ To keep an embedded system reliable for as long as possible it is important to s
 
 - Defer the latest version of your program once connected to Wi-Fi (if Azure Sphere is not always connected to Wi-Fi)
 
-- Close ‘enable-development’ mode on the Azure Sphere board
+- Close 'enable-development' mode on the Azure Sphere board, through the 'cloud-test' command which will also disable the C GDB debugger to put the board onto its deployment state
 
 
 Watchdog Timers can also be useful to detect software anomalies and reset the board if any occur, like restarting power to a PC, especially if the hardware is used in harsh environments. It is a simple countdown timer after a specific time interval has elapsed inside the SOC if it’s gone beyond intended usage. For example, if the program has executed incorrectly, corrupted data or memory.
