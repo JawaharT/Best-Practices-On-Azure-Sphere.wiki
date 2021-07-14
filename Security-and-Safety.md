@@ -1,0 +1,76 @@
+## Azure Sphere: Security and Safety Precautions
+
+The Azure Sphere platform has built-in layered security. These are the principles it adheres to:
+-	Hardware-based root of trust to prevent forgery or spoofing
+-	Renewable Security
+-	Dynamic Compartments to limit the spread of errors and hardware issues as well as encryption of data
+-	Defence in Depth to analyse that each OS layer before it is secured to continue
+-	Small Trusted Computing Base where only Microsoft approved systems such as the Security Monitor and the SOC’s Pluton runtime and subsystem are trusted for use
+-	Password-less Authentication only achieved through verified certificates for device communication
+-	Error Reporting, to communicate as early as possible before a potential problem may occur
+
+You can read more about these principles here![Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
+
+
+The Azure Sphere platform has many features to protect devices connected to a Tenant and the cloud. These include:
+
+-	Containerised software, all programs developed is run on a Docker Container once uploaded onto a board which will help minimise dependencies as part of Dynamic Compartments
+-	Secure Boot onto the OS of the board to view outputs or the debug console
+-	Frequent Azure Sphere OS security updates by Microsoft as part of the Renewable Security aspect
+-	Flash (storage) Space is locked once ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
+-	Hardware Firewalls to keep individual components safe from attacks as part of Dynamic Compartments
+
+
+## Best Practices for Secure and Safe IoT
+
+### Data input validation
+
+It is important in C to distinguish between data types as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described.
+
+```c
+
+#include <stdio.h>
+#include <string.h>
+ 
+int isStrPresent(const char *code){
+    int count = 0, character;
+    
+     for(character = 0; character < strlen(code); character++){
+        if(code[character] >= '0' && code[character] <= '9'){
+            count++;
+        }
+    }
+    if(count == strlen(code)){
+        return 0;
+    }else{
+        return 1;
+    }
+}
+
+int main(void) {
+    // Will only take first 4 characters in a string
+    char current_code[5];
+    
+    printf("Enter your 4 Digit Security Code: ");
+    scanf("%s", current_code);
+        
+    if(isStrPresent(current_code) == 0){
+        if (strlen(current_code) == 4){
+            int integer_code = atoi(current_code);
+            // Length has to be 4
+            if(integer_code >= 1000 && integer_code <= 9999){
+                printf("A valid 4 digit code present.\n");
+            }
+        }else{
+            printf("Try again, a 4 digit code required.\n");
+        }
+    }else{
+        printf("Try again, only enter digits.\n");
+    }
+}
+
+```
+
+### Disable non-essential services
+
+To complement the security that is already on the device it is ideal to disable non-essential services when not used. This is because it would lead to more secure communication channels as it reduces the chance of entry points on any frequently used IoT devices. This can be considered as one of the weakest parts of any IoT device, as the only way to safely communicate wirelessly is to open the channel when in use and close it immediately.  Using the Azure IoT Hub, this system of communicating to the cloud or to other devices in the Tenant can be maintained reliably and can be easily established in an automated scheme.
