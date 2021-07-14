@@ -1,4 +1,6 @@
-To reliably take advantage of Azure Sphere and write C that can last a long time which is important for IOT and Edge devices. Here are some C related best practices for your next project:
+# Best Practices for Reliable C Development
+
+To reliably take advantage of Azure Sphere and write C that can last a long time which is important for IoT and Edge devices. Here are some C related best practices for your next project:
 - Create an Enum for exitcodes for debugging purposes as well as any potential errors that may occur in the future once deployed. This can also be used as a plan to make sure any possible error that could occur be handled appropriately.
 
 - Have specific eventhandler methods for I/O peripherals as well as errors.
@@ -18,5 +20,5 @@ To keep an embedded system reliable for as long as possible it is important to s
 
 - Close 'enable-development' mode on the Azure Sphere board, through the 'cloud-test' command which will also disable the C GDB debugger to put the board onto its deployment state
 
-
+# What are Watchdog Timers?
 Watchdog Timers can also be useful to detect software anomalies and reset the board if any occur, like restarting power to a PC, especially if the hardware is used in harsh environments. It is a simple countdown timer after a specific time interval has elapsed inside the SOC if it’s gone beyond intended usage. For example, if the program has executed incorrectly, corrupted data or memory.
