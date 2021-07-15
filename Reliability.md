@@ -1,3 +1,7 @@
+## Introduction
+
+This section comprises of building on top of the previous section, as well as making sure your C code is reliable enough to be used in the long term. This is because unlike traditional devices most IoT systems such as your smart home thermometer are destined to run uninterrupted for at least ten years. Therefore building reliable C programs is important to keep these systems in check.
+
 ## Best Practices for Reliable C Development
 
 To reliably take advantage of Azure Sphere and write C that can last a long time which is important for IoT and Edge devices. Here are some C related best practices for your next project:
@@ -23,3 +27,7 @@ To keep an embedded system reliable for as long as possible it is important to s
 ## What are Watchdog Timers?
 
 Watchdog Timers can also be useful to detect software anomalies and reset the board if any occur, like restarting power to a PC, especially if the hardware is used in harsh environments. It is a simple countdown timer after a specific time interval has elapsed inside the SOC if it’s gone beyond intended usage. For example, if the program has executed incorrectly, corrupted data or memory.
+
+## Summary
+
+From this unit, you have learned the best ways to keep your devices running as long as possible with the most minimal amount of degradation to the hardware possible. It is best to keep these tips in mind as you continue this module and on your projects.
