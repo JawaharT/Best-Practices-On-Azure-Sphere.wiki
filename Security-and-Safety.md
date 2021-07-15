@@ -1,3 +1,7 @@
+## Introduction
+
+This section will show what can be done to keep your devices as secure as possible on top of the security benefits provided out of the box by the Azure Sphere platform. This is important to keep in mind because once your system is built, the question of keeping the product safe from a physical standpoint remains. These guidelines should be able to keep your devices as safe as possible from all aspects (software and hardware).
+
 ## Azure Sphere: Security and Safety Precautions
 
 The Azure Sphere platform has built-in layered security. These are the principles it adheres to:
@@ -6,7 +10,7 @@ The Azure Sphere platform has built-in layered security. These are the principle
 -	Dynamic Compartments to limit the spread of errors and hardware issues as well as encryption of data
 -	Defence in Depth to analyse that each OS layer before it is secured to continue
 -	Small Trusted Computing Base where only Microsoft approved systems such as the Security Monitor and the SOC’s Pluton runtime and subsystem are trusted for use
--	Password-less Authentication only achieved through verified certificates for device communication
+-	Password-less Authentication is only achieved through verified certificates for device communication
 -	Error Reporting, to communicate as early as possible before a potential problem may occur
 
 You can read more about these principles here: [Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
@@ -17,7 +21,7 @@ The Azure Sphere platform has many features to protect devices connected to a Te
 -	Containerised software, all programs developed is run on a Docker Container once uploaded onto a board which will help minimise dependencies as part of Dynamic Compartments
 -	Secure Boot onto the OS of the board to view outputs or the debug console
 -	Frequent Azure Sphere OS security updates by Microsoft as part of the Renewable Security aspect
--	Flash (storage) Space is locked once ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
+-	Flash (storage) Space is locked once the ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
 -	Hardware Firewalls to keep individual components safe from attacks as part of Dynamic Compartments
 
 
@@ -73,4 +77,8 @@ int main(void) {
 
 ### Disable non-essential services
 
-To complement the security that is already on the device it is ideal to disable non-essential services when not used. This is because it would lead to more secure communication channels as it reduces the chance of entry points on any frequently used IoT devices. This can be considered as one of the weakest parts of any IoT device, as the only way to safely communicate wirelessly is to open the channel when in use and close it immediately.  Using the Azure IoT Hub, this system of communicating to the cloud or to other devices in the Tenant can be maintained reliably and can be easily established in an automated scheme.
+To complement the security that is already on the device it is ideal to disable non-essential services when not used. This is because it would lead to more secure communication channels as it reduces the chance of entry points on any frequently used IoT devices. This can be considered as one of the weakest parts of any IoT device, as the only way to safely communicate wirelessly is to open the channel when in use and close it immediately. Using the Azure IoT Hub, this system of communicating to the cloud or to other devices in the Tenant can be maintained reliably and can be easily established in an automated scheme.
+
+## Summary
+
+This section will have provided an overview of how you could keep the physical device as well as all the internal layers as secure as possible. The security ranges from the SOC architecture to the physical circuit board level including communication to the cloud via Azure IoT Hub. At a software level, these include data input validation before processing and containerising (completed automatically by Azure Sphere if development mode enabled) to say the least.
