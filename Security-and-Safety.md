@@ -9,7 +9,7 @@ The Azure Sphere platform has built-in layered security. These are the principle
 -	Password-less Authentication only achieved through verified certificates for device communication
 -	Error Reporting, to communicate as early as possible before a potential problem may occur
 
-You can read more about these principles here![Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
+You can read more about these principles here: [Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
 
 
 The Azure Sphere platform has many features to protect devices connected to a Tenant and the cloud. These include:
