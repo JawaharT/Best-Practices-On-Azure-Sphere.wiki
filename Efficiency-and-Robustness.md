@@ -1,3 +1,7 @@
+## Introduction
+
+This section is devised to show how you can better optimise your code for the efficiency and robustness of hardware in mind. This will also enable you to take better advantage of Embedded C.
+
 ## Pointers and References
 
 Important to understand this concept as it forms the basics of C language.
@@ -141,3 +145,7 @@ if (buttonPollTimer == NULL) {
 ```
 
 This example is not intended to run directly. Epoll has no limitation on the number of peripherals that can be monitored and provides context on possible I/O events.
+
+## Summary
+
+Here you have seen how to take advantage of pointers, manage the heap inside your SOC, handle speed versus size, and poll buttons through real examples which show how to handle small systems efficiently.
