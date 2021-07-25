@@ -1,0 +1,5 @@
+- [01 Home](Home)
+- [02 Prerequisites](Prerequisites)
+- [03 Efficiency and Robustness](Efficiency-and-Robustness)
+- [04 Exercise: Efficiency and Robustness](Exercise-Efficiency-and-Robustness)
+- [04 Solution: Efficiency and Robustness](Solution-Efficiency-and-Robustness)
