@@ -1,0 +1,78 @@
+
+```c
+#include <stdio.h>  
+#include <string.h> 
+#include <stdlib.h> 
+#include <ctype.h> 
+
+int end_integer_input(){ 
+    // Store input 
+    static char number[10]; 
+
+    // Temp variables 
+    int digit=0, flag=1; 
+    printf("Enter a Number for Fibonacci Sequence: ");  
+    scanf("%s", number); 
+
+    // Loop through each char in input 
+    while(number[digit] != ‘\0’){ 
+        flag = isdigit(number[digit]); 
+
+        // Not an Int found, otherwise keep going 
+        if (!flag){ 
+            break; 
+        } 
+        digit++; 
+   } 
+
+   if(flag) {  
+       // Reusing digit variable to convert input into integer 
+       digit = atoi(number); 
+
+       // Checks if integer input is appropriate for Fibonacci program 
+       if (digit >= 1){ 
+           return digit; 
+       }else{ 
+           printf("Not a Valid Integer to generate sequence\n"); 
+           return 0; 
+       } 
+   }else{ 
+       printf("Not an Integer\n"); 
+       return 0; 
+   } 
+} 
+
+void generate_sequence(end_pos){  
+    int fib_sequence[end_pos];  
+    fib_sequence[0] = 0;  
+    printf("%d ", 0);  
+    if (end_pos >= 2){  
+        fib_sequence[1] = 1;  
+        printf("%d ", 1);  
+        for(int index = 0; index < end_pos-2; index++){  
+            int next_number = fib_sequence[index] + fib_sequence[index+1];  
+            printf("%d ", next_number);  
+            fib_sequence[index+2] = next_number;  
+        }  
+    }  
+}  
+
+void main(){ 
+     int end_pos = end_integer_input(); 
+     if(end_pos >= 1){ 
+         generate_sequence(end_pos); 
+     }
+}
+```
+
+This is the full program including generate_sequence, to showcase that the modifications do not require a whole software to be changed. The modifications made include
+
+Inside end_integer_input: 
+- Input is taken as a string 
+- Loop through each individual character in the string to make sure all are digits 
+- If the character is identified to not be a digit, the loop is broken otherwise continued until the end. Flag variable is used to keep track of the identification 
+- “Not an Integer” is displayed if a character that is not an integer is identified 
+- If it is an Integer check for only positive real numbers otherwise exit 
+
+Inside main: 
+- Extra condition is added to make sure only positive real numbers call generate_sequence 
