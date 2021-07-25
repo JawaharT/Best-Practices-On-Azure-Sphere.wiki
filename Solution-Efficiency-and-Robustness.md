@@ -1,0 +1,41 @@
+```c
+#include <stdio.h> 
+
+int end_integer_input(){ 
+    static int *number; 
+    printf("Enter a Number for Fibonacci Sequence: "); 
+    scanf("%d", &number); 
+    return number; 
+} 
+
+void generate_sequence(end_pos){ 
+    int fib_sequence[end_pos]; 
+    fib_sequence[0] = 0; 
+    printf("%d ", 0); 
+    if (end_pos >= 2){ 
+        fib_sequence[1] = 1; 
+        printf("%d ", 1); 
+        for(int index = 0; index < end_pos-2; index++){ 
+            int next_number = fib_sequence[index] + fib_sequence[index+1]; 
+            printf("%d ", next_number); 
+            fib_sequence[index+2] = next_number; 
+        } 
+    } 
+}
+
+int main(){ 
+    generate_sequence(end_integer_input()); 
+    return 0; 
+}
+```
+
+This is an overview of the issues that have been solved: 
+
+End_integer_input:
+- Missing an asterisk (pointer) as part of the number variable declaration and ampersand (reference) inside scanf. This was required because scanf only writes input into the memory address assigned to the variable number 
+
+generate_sequence:
+- end_pos argument and fib_sequence array declarations contain unnecessary pointers
+- end_pos should be greater than or equal to 2 to start the addition process 
+- The first two elements inside fib_sequence is always constant at zero and one, so the loop should only counter size of fib_sequence-2 
+- Add the next_number of the sequence to the end of the loop, which is defined as two places from the current index number
