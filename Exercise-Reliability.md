@@ -1,0 +1,3 @@
+In this exercise we will write Test Cases using Assert for the Fibonacci program developed in a previous section. It is important to be able to write simple unit test cases that test the behaviour of programs, this will provide a glimpse into how well these algorithms can be trusted to be reliable for the long term. Make simple changes to the Fibonacci program to easily be able to write simple test cases.
+
+For a version of the correct solution and an explanation [click here](Solution-Reliability).
