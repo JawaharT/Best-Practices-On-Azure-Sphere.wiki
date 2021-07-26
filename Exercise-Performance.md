@@ -1,4 +1,4 @@
-In this exercise we will create a program that will sort user inputs in alphabetical/smallest to largest using Bubble Sort.
+In this exercise we will create a program that will sort user inputs in alphabetical using Bubble Sort.
 
 Here is start of the program for you to complete, remember to make sure it is as performant as it can be. This only includes the retrieving of user inputs part of the exercise.
 
