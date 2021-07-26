@@ -2,13 +2,13 @@
 #include <stdio.h> 
 
 int end_integer_input(){ 
-    static int *number; 
+    static int number; 
     printf("Enter a Number for Fibonacci Sequence: "); 
     scanf("%d", &number); 
-    return number; 
+    return (int)number; 
 } 
 
-void generate_sequence(end_pos){ 
+void generate_sequence(int end_pos){ 
     int fib_sequence[end_pos]; 
     fib_sequence[0] = 0; 
     printf("%d ", 0); 
@@ -39,3 +39,15 @@ generate_sequence:
 - end_pos should be greater than or equal to 2 to start the addition process 
 - The first two elements inside fib_sequence is always constant at zero and one, so the loop should only counter size of fib_sequence-2 
 - Add the next_number of the sequence to the end of the loop, which is defined as two places from the current index number
+
+This is the output displayed once the program begins with stdin as 3 and 10 respectively.
+
+```shell
+Enter a Number for Fibonacci Sequence: 
+3
+0 1 1
+
+Enter a Number for Fibonacci Sequence: 
+10
+0 1 1 2 3 5 8 13 21 34 
+```
