@@ -78,7 +78,7 @@ Inside main:
 
 An example of this program run is shown below with different types of inputs and their outcomes.
 
-```shell
+```console
 Enter a Number for Fibonacci Sequence: 
 sd
 Not an Integer
