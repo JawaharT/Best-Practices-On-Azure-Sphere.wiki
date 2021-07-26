@@ -1,4 +1,3 @@
-
 ```c
 #include <stdio.h>  
 #include <string.h> 
@@ -15,7 +14,7 @@ int end_integer_input(){
     scanf("%s", number); 
 
     // Loop through each char in input 
-    while(number[digit] != ‘\0’){ 
+    while(number[digit] != '\0'){ 
         flag = isdigit(number[digit]); 
 
         // Not an Int found, otherwise keep going 
@@ -42,7 +41,7 @@ int end_integer_input(){
    } 
 } 
 
-void generate_sequence(end_pos){  
+void generate_sequence(int end_pos){  
     int fib_sequence[end_pos];  
     fib_sequence[0] = 0;  
     printf("%d ", 0);  
@@ -75,4 +74,16 @@ Inside end_integer_input:
 - If it is an Integer check for only positive real numbers otherwise exit 
 
 Inside main: 
-- Extra condition is added to make sure only positive real numbers call generate_sequence 
+- Extra condition is added to make sure only positive real numbers call generate_sequence
+
+An example of this program run is shown below with different types of inputs and their outcomes.
+
+```shell
+Enter a Number for Fibonacci Sequence: 
+sd
+Not an Integer
+
+Enter a Number for Fibonacci Sequence: 
+12
+0 1 1 2 3 5 8 13 21 34 55 89 
+```
