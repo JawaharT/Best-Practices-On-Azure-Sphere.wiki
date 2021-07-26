@@ -51,7 +51,7 @@ Modifications made:
 
 The Assert function is designed to fail and end the current program at that point if the statement parsed is false. This is unlike modern testing frameworks that will test all assert statements and return the number of passed and failed tests.
 
-```shell
+```console
 Test Sequence with pos 2: 0 1  
 Test Sequence with pos 3: 0 1 1  
 Test Sequence with pos 4: 0 1 1 2  
