@@ -60,7 +60,7 @@ This is an overview of the bubble sort algorithm:
 
 Next the items inside the main_array are printed in order from smallest to largest. An example of this program run is below, sorting characters/words in alphabetical order.
 
-```shell
+```console
 How many Strings (>1 only)? 
 4
 Please enter all 4 strings separated by an enter space. 
@@ -85,5 +85,9 @@ eight
 Sorted Strings:
 apple
 eight
-hell
+hello
+
+How many Strings (>1 only)? 
+dfsa
+Number of entries has to be Greater than or Equal to 1.
 ```
