@@ -42,7 +42,7 @@ generate_sequence:
 
 This is the output displayed once the program begins with stdin as 3 and 10 respectively.
 
-```shell
+```console
 Enter a Number for Fibonacci Sequence: 
 3
 0 1 1
