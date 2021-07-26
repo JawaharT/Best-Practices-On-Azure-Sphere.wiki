@@ -3,7 +3,7 @@
 #include <string.h> 
 
 int get_number_of_strings(){ 
-    int *number; 
+    int number; 
     printf("How many Strings (>1 only)? "); 
     scanf("%d", &number); 
     if (number >= 1){ 
@@ -51,11 +51,39 @@ int main(){
 
 This is an overview of the bubble sort algorithm: 
 - The outer loop will traverse through all entries inside the main array via the index called input_position variable 
-- The inner loop focuses on the number of remaining comparisions to make before any comparation 
+- The inner loop focuses on the number of remaining comparisons to make before any comparation 
 - Inside the inner loop, the if statement each entry is compared with the next entry using the strcmp function which returns 0 if equal and >= 1 if not equal 
 - If the outcome of the statement is true, then these three things occur: 
 - Move current item in main_array[input_position] to temp 
 - Reverse positions of items in main_array[input_position], main_array[input_position+1] 
 - Entire temp array into main_array[input_position+1] position
 
-Next the items inside the main_array are printed in order from smallest to largest. 
+Next the items inside the main_array are printed in order from smallest to largest. An example of this program run is below, sorting characters/words in alphabetical order.
+
+```shell
+How many Strings (>1 only)? 
+4
+Please enter all 4 strings separated by an enter space. 
+f
+y
+w
+j
+
+Sorted Strings:
+f
+j
+w
+y
+
+How many Strings (>1 only)? 
+3
+Please enter all 3 strings separated by an enter space. 
+hello
+apple
+eight
+
+Sorted Strings:
+apple
+eight
+hell
+```
