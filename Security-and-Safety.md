@@ -76,10 +76,6 @@ int main(void) {
 
 ```
 
-### Disable non-essential services
-
-To complement the security that is already on the device it is ideal to disable non-essential services when not used. This is because it would lead to more secure communication channels as it reduces the chance of entry points on any frequently used IoT devices. This can be considered as one of the weakest parts of any IoT device, as the only way to safely communicate wirelessly is to open the channel when in use and close it immediately. Using the Azure IoT Hub, this system of communicating to the cloud or to other devices in the Tenant can be maintained reliably and can be easily established in an automated scheme.
-
 ## Summary
 
 This section will have provided an overview of how you could keep the physical device as well as all the internal layers as secure as possible. The security ranges from the SOC architecture to the physical circuit board level including communication to the cloud via Azure IoT Hub. At a software level, these include data input validation before processing and containerising (completed automatically by Azure Sphere if development mode enabled) to say the least.
