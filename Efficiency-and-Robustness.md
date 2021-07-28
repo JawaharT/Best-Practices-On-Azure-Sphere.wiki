@@ -1,6 +1,6 @@
 ## Introduction
 
-This section is devised to show how you can better optimise your code for the efficiency and robustness of hardware in mind. This will also enable you to take better advantage of Embedded C.
+This section is devised to show how you can better optimise your code for the efficiency and robustness of hardware in mind. This will also enable you to take better advantage of C.
 
 ## Pointers and References
 
@@ -127,7 +127,7 @@ If the constants remain in global or local scope, it can optimise the runtime of
 
 Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Whereas polling is a software protocol designed to only check if a peripheral has communicated to the CPU during its allocated time period (timer).
 
-In embedded C it is better to poll for external hardware than to use interrupts because developers will have more precise control over when and where I/O peripherals can be used allowing for more secure and safe IoT devices.
+In desktop applications it is standard to use Interrupts and wait for any hardware response. However Azure Sphere does not have access to Interrupts due to security access problems that it will cause. So development of high level applications in Azure Sphere will have to be completed via software polling even though it is not the most efficient method.
 
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
