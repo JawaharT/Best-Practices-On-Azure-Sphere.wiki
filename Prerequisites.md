@@ -38,7 +38,7 @@ There are multiple different PCB boards available to get started such as Version
 
 ![Dev Board](media/azure-sphere-big-dev-board.png)
 
-![Mini Dev Baord](media/azure-sphere-mini-dev-board.png)
+![Mini Dev Board](media/azure-sphere-mini-dev-board.png)
 
 
 # How to set up an Azure Sphere?
