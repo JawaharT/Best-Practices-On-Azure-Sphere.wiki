@@ -7,26 +7,24 @@ This section comprises of building on top of the previous section, as well as ma
 To reliably take advantage of Azure Sphere and write C that can last a long time which is important for IoT and Edge devices. Here are some C related best practices for your next project:
 - Create an Enum for exitcodes for debugging purposes as well as any potential errors that may occur in the future once deployed. This can also be used as a plan to make sure any possible error that could occur be handled appropriately.
 
-- Have specific eventhandler methods for I/O peripherals as well as errors.
+- Have specific methods for I/O events from all peripherals.
 
 - It is ideal to use as many static and constants as possible and avoid dynamic variables.
 
 - Embedded systems will have a reusable philosophy, and in the case of Azure Sphere, it is ideal to design C programs with methods that can be reused for simplicity, debugging, maintenance, and increase prospects of upgrades.
 
-- Perform software and hardware tests such as static code analysis and multimeter (continuity, resistance, and voltage) tests respectively.
+- Perform software and hardware tests such as static code analysis and multimeter tests respectively.
 
 These can help keep hardware run longer also assist in keeping components last.
 
-To keep an embedded system reliable for as long as possible it is important to select appropriate timeslots for updates these include:
+To keep an embedded system reliable for as long as possible it is important as a developer to find and create appropriate timeslots for updates to:
 - Latest version of SphereOS, to keep it as secure as possible
 
-- Defer the latest version of your program once connected to Wi-Fi (if Azure Sphere is not always connected to Wi-Fi)
-
-- Close 'enable-development' mode on the Azure Sphere board, through the 'cloud-test' command which will also disable the C GDB debugger to put the board onto its deployment state
+- Enable 'cloud-test' command which will also disable the C GDB debugger to put the board onto its deployment state
 
 ## What are Watchdog Timers?
 
-Watchdog Timers can also be useful to detect software anomalies and reset the board if any occur, especially if the hardware is used in harsh environments. It is a simple countdown timer after a specific time interval has elapsed inside the SOC if it’s gone beyond intended usage. For example, if the program has executed incorrectly, corrupted data or memory.
+These are simple countdown timers after a specific time interval has elapsed inside the SOC, if the board has gone beyond its intended usage. For example, if the program has executed incorrectly, corrupted data or memory. Watchdog Timers can also be useful to detect software anomalies and automatically reset the board if any are detected, especially if the hardware is used in harsh environments. 
 
 ## Testing
 
