@@ -35,6 +35,7 @@ It is important in C to distinguish between data types as seen below especially 
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
  
 int isStrPresent(const char *code){
     int count = 0, character;
