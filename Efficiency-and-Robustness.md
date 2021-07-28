@@ -12,7 +12,10 @@ Example 1: Represent an array as a pointer
 Non-ideal Way:
 
 ```c
+#include <stdio.h>
+
 int main(){
+    // Not meant to work
     int *size = 5;
     int *general_array[size];
 
@@ -28,6 +31,8 @@ int main(){
 Ideal Way is to Fix general_array initialisation without using a pointer:
 
 ```c
+#include <stdio.h>
+
 int main(){
     int size = 5; 
     int general_array[size]; 
@@ -38,6 +43,7 @@ int main(){
     
     }
     return 0;
+}
 ```
 
 This will prevent the access violation presented as the array should not be initialised as a pointer. This example will prevent the ArrayOutOfBounds exception caused by a buffer overflow because the general_array’s size is depicted by a constant.
@@ -55,14 +61,12 @@ Example 2: De-referencing value of a pointer after it has been freed from heap
 Non-ideal way:
 
 ```c
-void main(void){
-    int *number = (int*)malloc(sizeof(int));
+#include <stdio.h>
+#include <stdlib.h>
 
-    if (number == NULL) {
-        Log_Debug("ERROR: couldn't allocate memory %s (%d)\n", strerror(errno), errno);
-        exitCode = ExitCode_AddNumberInMem;
-        return;
-    }
+void main(void){
+    // Not meant to work
+    int *number = (int*)malloc(sizeof(int));
 
     *number = 99;
     free(number);
@@ -73,13 +77,22 @@ void main(void){
 Ideal Way:
 
 ```c
-if (number != NULL){
-    free(number);
-    Number = NULL;
+#include <stdio.h>
+#include <stdlib.h>
+
+void main(void){
+    int *number = (int*)malloc(sizeof(int));
+    *number = 99;
+    
+    // Free allocated memory like this
+    if (number != NULL){
+        free(number);
+        number = NULL;
+    }
 }
 ```
 
-In general, it is always best to allocate memory manually upfront. As well as a free variable that should never be used again, and as good practice should be set to NULL, if it is ever used again an access violation exception crash will occur and can be easily fixed during development.
+In general, it is always best to allocate memory manually upfront. As well as a free variable that should never be used again, and as good practice should be set to NULL, if it is ever used again an access violation exception crash will occur and can be easily fixed during development. Both program look and run very similarly but the unideal way reflects how it is easy to manage memory poorly.
 
 The built-in malloc method is used to allocate variable space inside the heap. Before freeing the space, it is best to check if the variable is not NULL because the heap can get fragmented and not contiguous if not appropriately completed. In addition, it also acts as a check if the heap becomes corrupted (i.e., the number is NULL). 
 
@@ -95,13 +108,18 @@ Example 3: Minimise loop calculations
 Non-ideal way:
 
 ```c
+#include <stdio.h>
+
 void main(void){
     int size = 250;
     int arr[size];
+    
+    // Only used once so not very elegant
     int a = 1; b = 2; c = 99;
 
-    for(int counter = 0; counter < size; ++i){
+    for(int counter = 0; counter < size; ++counter){
         arr[counter] = ((c % b) + a) * counter;
+        printf("%d\n", arr[counter]);
     }
 }
 ```
@@ -109,14 +127,15 @@ void main(void){
 Ideal Way:
 
 ```c
-void main(void){
-    int size = 250
-    int arr[size];
-    int a = 1; b = 2; c = 99;
+#include <stdio.h>
 
-    int temp = ((c % b) + a);
-    for(int counter = 0; counter < size; ++i){
-        arr[counter] = temp * counter;
+void main(void){
+    int size = 100;
+    int arr[size];
+
+    for(int counter = 0; counter < size; ++counter){
+        arr[counter] = ((99 % 2) + 1) * counter;
+        printf("%d\n", arr[counter]);
     }
 }
 ```
@@ -132,6 +151,8 @@ In desktop applications it is standard to use Interrupts and wait for any hardwa
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
 ```c
+// Will not work, on its own
+
 // Poll time set in milliseconds
 struct timespec buttonPressCheckPeriod = {0, 1000000};
 
