@@ -1,6 +1,6 @@
-In this exercise we will create a program that will sort user inputs in alphabetical order using Bubble Sort.
+In exercise one, we will create a program that will sort user inputs in alphabetical order using Bubble Sort. In exercise two, we will create a program that will check if a sequence is alphanumeric.
 
-Here is start of the program for you to complete, remember to make sure it is as performant as it can be. This only includes the retrieving of user inputs part of the exercise.
+Here is start to the first program for you to complete, remember to make sure it is as performant as it can be. This only includes the retrieving of user inputs part of the exercise.
 
 ```c
 #include <stdio.h> 
@@ -47,4 +47,5 @@ int main(){
 } 
 ```
 
-For a version of the correct solution and an explanation [click here](Solution-Performance).
+
+For a version of the correct solutions and explanations to both exercises [click here](Solution-Performance).
