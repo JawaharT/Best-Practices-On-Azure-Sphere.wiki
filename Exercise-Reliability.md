@@ -3,33 +3,38 @@ In this exercise we will write Test Cases using Assert for the Fibonacci program
 For a quick reminder here is the Fibonacci program written earlier.
 
 ```c
-#include <stdio.h>
+#include <stdio.h> 
 
 int end_integer_input(){ 
-    static int number; 
-    printf("Enter a Number for Fibonacci Sequence: "); 
-    scanf("%d", number); 
-    return number;
+    static int number;
+
+    // Use this for testing purposes
+    // printf("Enter a Number for Fibonacci Sequence: "); 
+    // scanf("%d", number);
+    
+    // For embedded systems, equivalent to keypad entry here
+    number = 10;
+    return (int)number; 
 } 
 
-void generate_sequence(*end_pos){ 
-    int *fib_sequence[end_pos]; 
+void generate_sequence(int end_pos){ 
+    int fib_sequence[end_pos]; 
     fib_sequence[0] = 0; 
     printf("%d ", 0); 
-    if (end_pos >= 1){ 
+    if (end_pos >= 2){ 
         fib_sequence[1] = 1; 
         printf("%d ", 1); 
-        for(int index = 0; index < end_pos; index++){ 
+        for(int index = 0; index < end_pos-2; index++){ 
             int next_number = fib_sequence[index] + fib_sequence[index+1]; 
             printf("%d ", next_number); 
-            fib_sequence[index] = next_number; 
-        }
-    }
+            fib_sequence[index+2] = next_number; 
+        } 
+    } 
 }
 
-int main(){
+int main(){ 
     generate_sequence(end_integer_input()); 
-    return 0;
+    return 0; 
 }
 ```
 For a version of the correct solution and an explanation [click here](Solution-Reliability).
