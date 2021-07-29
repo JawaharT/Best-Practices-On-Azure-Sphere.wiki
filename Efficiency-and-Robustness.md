@@ -170,3 +170,5 @@ This example is not intended to run directly. Epoll has no limitation on the num
 ## Summary
 
 Here you have seen how to take advantage of pointers, manage the heap inside your SOC, handle speed versus size, and poll buttons through real examples which show how to handle small systems efficiently.
+
+In the exercises coming up, printf is used to quickly display the outputs to the console, but can be translated to embedded systems depending on the hardware used. The logic in the programs and the idea behind the best practices is more important to understand as part of these exercises.
