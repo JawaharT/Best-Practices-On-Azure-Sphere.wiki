@@ -1,4 +1,4 @@
-In exercise one, we will create a program that will sort user inputs in alphabetical order using Bubble Sort. In exercise two, we will create a program that will check if a sequence is alphanumeric.
+In exercise one, we will create a program that will sort user inputs in alphabetical order using Bubble Sort. In exercise two, we will create a program that will check if a sequence is alphanumeric. To find out what an alphanumeric character is [click here](https://en.wikipedia.org/wiki/Alphanumeric).
 
 Here is start to the first program for you to complete, remember to make sure it is as performant as it can be. This only includes the retrieving of user inputs part of the exercise.
 
