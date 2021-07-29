@@ -8,7 +8,7 @@ int end_integer_input(){
     // Temp variables 
     int digit=0, flag=1;
     
-    // Store input 
+    // Store input, for instance from embedded system keypad
     static char number[10] = "12";
 
     // Loop through each char in input 
@@ -27,7 +27,7 @@ int end_integer_input(){
        digit = atoi(number); 
 
        // Checks if integer input is appropriate for Fibonacci program 
-       if (digit >= 1){ 
+       if ((digit >= 1) && (digit <= 47)){ 
            return digit; 
        }else{ 
            printf("Not a Valid Integer to generate sequence\n"); 
@@ -62,22 +62,10 @@ void main(){
 }
 ```
 
-
-This is the full program including generate_sequence, to showcase that the modifications do not require a whole software to be changed. The modifications made include
-
-Inside end_integer_input: 
-- Input is taken as a string 
-- Loop through each individual character in the string to make sure all are digits 
-- If the character is identified to not be a digit, the loop is broken otherwise continued until the end. Flag variable is used to keep track of the identification 
-- “Not an Integer” is displayed if a character that is not an integer is identified 
-- If it is an Integer check for only positive real numbers otherwise exit 
-
-Inside main: 
-- Extra condition is added to make sure only positive real numbers call generate_sequence
-
-An example of this program run is shown below with different types of inputs and their outcomes.
-
-
+Output with generous input (12):
+```console
+0 1 1 2 3 5 8 13 21 34 55 89 
+```
 
 ```c
 #include <stdio.h>  
@@ -90,7 +78,7 @@ int end_integer_input(){
     int digit=0, flag=1;
     
     // Store input 
-    static char number[10] = "12";
+    static char number[10] = "123";
 
     // Loop through each char in input 
     while(number[digit] != '\0'){ 
@@ -108,7 +96,7 @@ int end_integer_input(){
        digit = atoi(number); 
 
        // Checks if integer input is appropriate for Fibonacci program 
-       if (digit >= 1){ 
+       if ((digit >= 1) && (digit <= 47)){ 
            return digit; 
        }else{ 
            printf("Not a Valid Integer to generate sequence\n"); 
@@ -143,3 +131,21 @@ void main(){
 }
 ```
 
+Output with not ideal input (123):
+```console
+Not a Valid Integer to generate sequence
+```
+
+This is the full program including generate_sequence, to showcase that the modifications do not require a whole software to be changed. The modifications made include
+
+Inside end_integer_input: 
+- Input is taken as a string 
+- Loop through each individual character in the string to make sure all are digits 
+- If the character is identified to not be a digit, the loop is broken otherwise continued until the end. Flag variable is used to keep track of the identification 
+- “Not an Integer” is displayed if a character that is not an integer is identified 
+- If it is an Integer check for only positive real numbers that are between 1 and 47 respectively otherwise exit 
+
+Inside main: 
+- Extra condition is added to make sure only positive real numbers call generate_sequence
+
+An example of this program run is shown below with different types of inputs and their outcomes.
