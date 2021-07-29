@@ -56,3 +56,5 @@ Enter a Number for Fibonacci Sequence:
 10
 0 1 1 2 3 5 8 13 21 34 
 ```
+
+Of course this is not a complete solution as data is completely validated, this will come in another section soon.
