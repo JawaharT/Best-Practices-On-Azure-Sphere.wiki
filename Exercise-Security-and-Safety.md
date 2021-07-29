@@ -5,13 +5,17 @@ This exercise will demonstrate the ideal way to validate your inputs before use.
 This is reminder of the end_integer_input function created as part of a previous section.
 
 ```c
-#include <stdio.h>  
+#include <stdio.h> 
 
 int end_integer_input(){ 
-    // Number has to be >= 1 and an integer data type returned 
-    static int *number; 
-    printf("Enter a Number for Fibonacci Sequence: "); 
-    scanf("%d", &number); 
-    return number; 
+    static int number;
+
+    // Use this for testing purposes
+    // printf("Enter a Number for Fibonacci Sequence: "); 
+    // scanf("%d", number);
+    
+    // For embedded systems, equivalent to keypad entry here
+    number = 10;
+    return (int)number; 
 } 
 ```
