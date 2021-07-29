@@ -8,9 +8,14 @@ The below code is a start into the development of this exercise but there are is
 #include <stdio.h>
 
 int end_integer_input(){ 
-    static int number; 
-    printf("Enter a Number for Fibonacci Sequence: "); 
-    scanf("%d", number); 
+    static int number;
+
+    // Use this for testing purposes on the desktop
+    // printf("Enter a Number for Fibonacci Sequence: "); 
+    // scanf("%d", number);
+    
+    // For embedded systems, place keypad entry here
+    number = 10;
     return number;
 } 
 
