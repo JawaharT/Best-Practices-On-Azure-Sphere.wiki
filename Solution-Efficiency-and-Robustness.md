@@ -36,9 +36,6 @@ int main(){
 
 This is an overview of the issues that have been solved: 
 
-End_integer_input:
-- Missing an asterisk (pointer) as part of the number variable declaration and ampersand (reference) inside scanf. This was required because scanf only writes input into the memory address assigned to the variable number for desktop testing. However for embedded systems it would be ideal to replace with entry from a keypad.
-
 generate_sequence:
 - end_pos argument and fib_sequence array declarations contain unnecessary pointers
 - end_pos should be greater than or equal to 2 to start the addition process 
