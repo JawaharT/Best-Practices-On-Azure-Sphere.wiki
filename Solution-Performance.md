@@ -6,8 +6,11 @@ Solution to exercise one:
 
 int get_number_of_strings(){ 
     int number; 
-    printf("How many Strings (>1 only)? "); 
-    scanf("%d", &number); 
+    
+    // Use this for testing purposes
+    // printf("How many Strings (>1 only)? "); 
+    // scanf("%d", &number);
+ 
     if (number >= 1){ 
         return number; 
     }else{ 
