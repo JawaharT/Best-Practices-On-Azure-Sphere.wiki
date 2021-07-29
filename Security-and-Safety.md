@@ -29,7 +29,7 @@ The Azure Sphere platform has many features to protect devices connected to a Te
 
 ### Data input validation
 
-It is important in C to distinguish between data types as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described.
+It is important in C to distinguish between data types as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
 
 ```c
 
@@ -54,11 +54,8 @@ int isStrPresent(const char *code){
 
 int main(void) {
     // Will only take first 4 characters in a string
-    char current_code[5];
+    char current_code[5] = "1234";
     
-    printf("Enter your 4 Digit Security Code: ");
-    scanf("%s", current_code);
-        
     if(isStrPresent(current_code) == 0){
         if (strlen(current_code) == 4){
             int integer_code = atoi(current_code);
@@ -73,7 +70,60 @@ int main(void) {
         printf("Try again, only enter digits.\n");
     }
 }
+```
 
+Output for ideal input:
+
+```console
+A valid 4 digit code present.
+```
+
+
+```c
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+ 
+int isStrPresent(const char *code){
+    int count = 0, character;
+    
+     for(character = 0; character < strlen(code); character++){
+        if(code[character] >= '0' && code[character] <= '9'){
+            count++;
+        }
+    }
+    if(count == strlen(code)){
+        return 0;
+    }else{
+        return 1;
+    }
+}
+
+int main(void) {
+    // Will only take first 4 characters in a string
+    char current_code[5] = "1234dsf";
+    
+    if(isStrPresent(current_code) == 0){
+        if (strlen(current_code) == 4){
+            int integer_code = atoi(current_code);
+            // Length has to be 4
+            if(integer_code >= 1000 && integer_code <= 9999){
+                printf("A valid 4 digit code present.\n");
+            }
+        }else{
+            printf("Try again, a 4 digit code required.\n");
+        }
+    }else{
+        printf("Try again, only enter digits.\n");
+    }
+}
+```
+
+Output for not ideal input from keypad (too long/incorrect characters):
+
+```console
+Try again, only enter digits.
 ```
 
 ## Summary
