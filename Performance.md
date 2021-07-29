@@ -6,7 +6,7 @@ Performance is an important aspect of IoT devices and due to the limited resourc
 
 This can be achieved through multiple ways by the developer (not completed automatically by SphereOS): 
 
-- Limit communication with the device in chunks (send all information to the cloud at once). This is especially useful for low power with long-range applications
+- Limit communication with the device in chunks (send all information to the cloud at once). This is especially useful for low power or long-range applications
 - When not running and if running on batteries send the device to deep sleep which will save memory state into flash storage, to save power as well
 - Switch off peripherals when not in use
 - It is also useful to have multi-cell battery packs in series with low current (if possible), this will mean excessive power draw is prevented from a single battery cell and ensures power is drawn evenly across all cells leading to minimal power loss
