@@ -2,9 +2,14 @@
 #include <stdio.h> 
 
 int end_integer_input(){ 
-    static int number; 
-    printf("Enter a Number for Fibonacci Sequence: "); 
-    scanf("%d", &number); 
+    static int number;
+
+    // Use this for testing purposes
+    // printf("Enter a Number for Fibonacci Sequence: "); 
+    // scanf("%d", number);
+    
+    // For embedded systems, equivalent to keypad entry here
+    number = 10;
     return (int)number; 
 } 
 
@@ -32,7 +37,7 @@ int main(){
 This is an overview of the issues that have been solved: 
 
 End_integer_input:
-- Missing an asterisk (pointer) as part of the number variable declaration and ampersand (reference) inside scanf. This was required because scanf only writes input into the memory address assigned to the variable number 
+- Missing an asterisk (pointer) as part of the number variable declaration and ampersand (reference) inside scanf. This was required because scanf only writes input into the memory address assigned to the variable number for desktop testing. However for embedded systems it would be ideal to replace with entry from a keypad.
 
 generate_sequence:
 - end_pos argument and fib_sequence array declarations contain unnecessary pointers
@@ -40,7 +45,7 @@ generate_sequence:
 - The first two elements inside fib_sequence is always constant at zero and one, so the loop should only counter size of fib_sequence-2 
 - Add the next_number of the sequence to the end of the loop, which is defined as two places from the current index number
 
-This is the output displayed once the program begins with stdin as 3 and 10 respectively.
+This is the output displayed once the program begins with stdin as 3 and 10 respectively on a desktop console. However on an embedded system it would be ideal to display for example on an LED scrolling display.
 
 ```console
 Enter a Number for Fibonacci Sequence: 
