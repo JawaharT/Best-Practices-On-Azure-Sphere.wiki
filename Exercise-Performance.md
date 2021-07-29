@@ -7,9 +7,14 @@ Here is start of the program for you to complete, remember to make sure it is as
 #include <string.h>
 
 int get_number_of_strings(){ 
-    int *number; 
-    printf("How many Strings (>1 only)? "); 
-    scanf("%d", &number); 
+    int number;
+
+    // Use this for testing purposes
+    // printf("Enter a Number for Fibonacci Sequence: "); 
+    // scanf("%d", number);
+    
+    // For embedded systems, equivalent to keypad entry here
+    number = 3;
     if (number >= 1){ 
         return number; 
     }else{ 
