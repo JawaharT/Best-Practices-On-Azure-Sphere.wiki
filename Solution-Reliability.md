@@ -1,3 +1,4 @@
+Solution to exercise one:
 
 ```c
 #include <assert.h> 
@@ -63,3 +64,76 @@ Aborted
 ```
 
 As you can see above, these tests have shown the problems with the program which can be used to improve the reliability of the system it will be part of. 
+
+Solution to exercise two:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    char ip4_address[20] = "124.12.45.123";
+    char *remaining;
+    int current_index_split = 0;
+    
+    remaining = strtok(ip4_address, ".");
+    while (remaining != NULL) {
+      int converted_remaining = atoi(remaining);
+      if(!((converted_remaining >= 0) && (converted_remaining <= 255))){
+          printf("A valid IPv4 address is not present.");
+          return 0;
+      }
+      remaining = strtok(NULL, ".");
+      current_index_split++;
+    }
+    
+    if(current_index_split > 4){
+        printf("A valid IPv4 address is not present.");
+    }else{
+        printf("A valid IPv4 address is present.");
+    }
+    return 0;
+}
+```
+
+Output for "124.12.45.123":
+```console
+A valid IPv4 address is present.
+```
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    char ip4_address[20] = "124.123.452.123";
+    char *remaining;
+    int current_index_split = 0;
+    
+    remaining = strtok(ip4_address, ".");
+    while (remaining != NULL) {
+      int converted_remaining = atoi(remaining);
+      if(!((converted_remaining >= 0) && (converted_remaining <= 255))){
+          printf("A valid IPv4 address is not present.");
+          return 0;
+      }
+      remaining = strtok(NULL, ".");
+      current_index_split++;
+    }
+    
+    if(current_index_split > 4){
+        printf("A valid IPv4 address is not present.");
+    }else{
+        printf("A valid IPv4 address is present.");
+    }
+    return 0;
+}
+```
+
+Output for "124.123.452.123":
+```console
+A valid IPv4 address is not present.
+```
+
+The ip4_address variable is used to show how you can verify an IP address coming in from a cloud stream inside your embedded system. As you can see through the use of strtok to split the address with a period as a delimiter. This allows checking each X<sub>number</sub> before moving on to the next X<sub>number</sub>. Once all are checked we can confirm if an IP address in the form of IPv4 is present.
