@@ -39,19 +39,19 @@ This is an overview of the issues that have been solved:
 generate_sequence:
 - end_pos argument and fib_sequence array declarations contain unnecessary pointers
 - end_pos should be greater than or equal to 2 to start the addition process 
-- The first two elements inside fib_sequence is always constant at zero and one, so the loop should only counter size of fib_sequence-2 
+- The first two elements inside fib_sequence is always constant at zero and one, so the loop should only count the size of fib_sequence-2 
 - Add the next_number of the sequence to the end of the loop, which is defined as two places from the current index number
 
-This is the output displayed once the program begins with stdin as 3 and 10 respectively on a desktop console. However on an embedded system it would be ideal to display for example on an LED scrolling display.
+This is the output displayed once the program begins with stdin as 3 and 10 respectively on a desktop console. However, on an embedded system it would be ideal to display for example on an LED scrolling display.
 
+Output when given 3 as input:
 ```console
-Enter a Number for Fibonacci Sequence: 
-3
 0 1 1
+```
 
-Enter a Number for Fibonacci Sequence: 
-10
+Output when given 10 as input:
+```console
 0 1 1 2 3 5 8 13 21 34 
 ```
 
-Of course this is not a complete solution as data is completely validated, this will come in another section soon.
+Of course, this is not a complete solution as data is completely validated, this will come in another section soon.
