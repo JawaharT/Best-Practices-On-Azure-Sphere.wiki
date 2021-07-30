@@ -1,4 +1,6 @@
-In this exercise we will write Test Cases using Assert for the Fibonacci program developed in a previous section. It is important to be able to write simple unit test cases that test the behaviour of programs, this will provide a glimpse into how well these algorithms can be trusted to be reliable for the long term. Make simple changes to the Fibonacci program to easily be able to write simple test cases.
+In exercise one, we will write Test Cases using Assert for the Fibonacci program developed in a previous section. It is important to be able to write simple unit test cases that test the behaviour of programs (if it is possible, as mentioned previously), this will provide a glimpse into how well these algorithms can be trusted to be reliable for the long term. Make simple changes to the Fibonacci program to easily be able to write simple test cases.
+
+As part of exercise two, it is ideal to also validate any sensor readings from an Azure Sphere AVNET board. Develop a program that can be used to work out whether the sensor readings are reliable.
 
 For a quick reminder here is the Fibonacci program written earlier.
 
@@ -37,4 +39,4 @@ int main(){
     return 0; 
 }
 ```
-For a version of the correct solution and an explanation [click here](Solution-Reliability).
+For a version of the correct solutions to both exercises and explanations [click here](Solution-Reliability).
