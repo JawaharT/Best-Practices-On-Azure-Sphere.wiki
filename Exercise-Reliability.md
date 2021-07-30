@@ -38,13 +38,8 @@ int main(){
 }
 ```
 
-As part of exercise two, develop an IP Address validator program. Using the following conditions for IPv4 and IPv6 respectively:
-IPv4:
+As part of exercise two, develop an IP Address validator program. Using the following conditions for IPv4 IP Addresses:
 - Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub> 
 - Where each X<sub>number</sub> is between 0 and 255
-
-IPv6:
-- Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub>.X<sub>5</sub>.X<sub>6</sub>
-- Where each X<sub>number</sub> is a valid four digit hexadecimal number
 
 For a version of the correct solutions to both exercises and explanations [click here](Solution-Reliability).
