@@ -38,8 +38,10 @@ int main(){
 }
 ```
 
-As part of exercise two, develop an IP Address validator program that will take a string and checks if a valid IP address is present. Using the following conditions for IPv4 IP Addresses:
+As part of exercise two, develop an IP Address validator program that takes a string and checks if a valid IP address is present. Using the following conditions for IPv4 IP Addresses:
 - Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub> 
 - Where each X<sub>number</sub> is between 0 and 255
+
+The input for this string can come from the cloud and be used to check on an embedded system.
 
 For a version of the correct solutions to both exercises and explanations [click here](Solution-Reliability).
