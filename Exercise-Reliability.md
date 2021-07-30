@@ -1,7 +1,5 @@
 In exercise one, we will write Test Cases using Assert for the Fibonacci program developed in a previous section. It is important to be able to write simple unit test cases that test the behaviour of programs (if it is possible, as mentioned previously), this will provide a glimpse into how well these algorithms can be trusted to be reliable for the long term. Make simple changes to the Fibonacci program to easily be able to write simple test cases.
 
-As part of exercise two, it is ideal to also validate any sensor readings from an Azure Sphere AVNET board. Develop a program that can be used to work out whether the sensor readings are reliable.
-
 For a quick reminder here is the Fibonacci program written earlier.
 
 ```c
@@ -39,4 +37,14 @@ int main(){
     return 0; 
 }
 ```
+
+As part of exercise two, develop an IP Address validator program. Using the following conditions for IPv4 and IPv6 respectively:
+IPv4:
+- Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub> 
+- Where each X<sub>number</sub> is between 0 and 255
+
+IPv6:
+- Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub>.X<sub>5</sub>.X<sub>6</sub>
+- Where each X<sub>number</sub> is a valid four digit hexadecimal number
+
 For a version of the correct solutions to both exercises and explanations [click here](Solution-Reliability).
