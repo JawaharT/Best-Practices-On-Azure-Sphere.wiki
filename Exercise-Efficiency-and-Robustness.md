@@ -50,21 +50,24 @@ do {
     // Read the calibration values
     lsm6dso_gy_flag_data_ready_get(&dev_ctx, &reg);
     if (reg){
-        // Read angular rate field data to use for calibration
+        // Task 1: Read angular rate field data to use for calibration
      }
 
      // Read the angular data rate again and verify that after applying the calibration
-
      lsm6dso_gy_flag_data_ready_get(&dev_ctx, &reg);
+
      if (reg){
 	// Read angular rate
 	memset(data_raw_angular_rate.u8bit, 0x00, 3 * sizeof(int16_t));
 	lsm6dso_angular_rate_raw_get(&dev_ctx, data_raw_angular_rate.u8bit);
 
 	// Before we store the mdps values subtract the calibration data.
+        angular_rate_dps[0] = lsm6dso_from_fs2000_to_mdps(data_raw_angular_rate.i16bit[0] - raw_angular_rate_calibration.i16bit[0]);
+	angular_rate_dps[1] = lsm6dso_from_fs2000_to_mdps(data_raw_angular_rate.i16bit[1] - raw_angular_rate_calibration.i16bit[1]);
+	angular_rate_dps[2] = lsm6dso_from_fs2000_to_mdps(data_raw_angular_rate.i16bit[2] - raw_angular_rate_calibration.i16bit[2]);
     }
 		
-    // If the angular values after applying the offset are not 0.7 or less, then do perform again!
+    // Task 2: If the angular values after applying the offset are not 0.7 or less, then do perform again!
 } while ();
 ```
 
