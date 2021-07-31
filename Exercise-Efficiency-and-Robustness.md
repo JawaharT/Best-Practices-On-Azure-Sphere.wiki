@@ -40,6 +40,32 @@ int main(){
 }
 ```
 
-The main issue with this program is the Int Data Type size limitation which means after the 47th index of the sequence the numbers are too large to be held inside four bytes (Int data type definition) which leads to what is called an overflow. To prevent this from happening, the use of the Long data type is better as it can hold number larger than 32767. 
+The main issue with this program is the Int Data Type size limitation which means after the 47th index of the sequence the numbers are too large to be held inside four bytes (Int data type definition) which leads to what is called an overflow. To prevent this from happening, the use of the Long data type is better as it can hold number larger than 32767.
 
-For a version of the correct solution and an explanation for the differences [click here](Solution-Efficiency-and-Robustness). 
+
+In the second exercise of this section, we will develop a program to read the gyro sensor on board the Azure Sphere AVNET MT3620 board revision one. The code below is an incomplete start for a particular section to read the gyro sensor inside the board. The commented notes will provide guidance on tasks to complete this exercise.
+
+```c
+do {
+    // Read the calibration values
+    lsm6dso_gy_flag_data_ready_get(&dev_ctx, &reg);
+    if (reg){
+        // Read angular rate field data to use for calibration
+     }
+
+     // Read the angular data rate again and verify that after applying the calibration
+
+     lsm6dso_gy_flag_data_ready_get(&dev_ctx, &reg);
+     if (reg){
+	// Read angular rate
+	memset(data_raw_angular_rate.u8bit, 0x00, 3 * sizeof(int16_t));
+	lsm6dso_angular_rate_raw_get(&dev_ctx, data_raw_angular_rate.u8bit);
+
+	// Before we store the mdps values subtract the calibration data.
+    }
+		
+    // If the angular values after applying the offset are not 0.7 or less, then do perform again!
+} while ();
+```
+
+For a version of the correct solutions and an explanation for the differences [click here](Solution-Efficiency-and-Robustness). 
