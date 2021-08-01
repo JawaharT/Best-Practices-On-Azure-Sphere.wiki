@@ -26,6 +26,9 @@ In the second exercise we will develop a program to read button A presses from t
 // Button A state variable, set to button not-pressed
 static GPIO_Value_Type currentButtonAState = GPIO_Value_High;
 
+// Termination state
+volatile sig_atomic_t terminationRequired = false;
+
 static void ButtonTimerEventHandler(EventData *eventData){
     bool buttonAPressed = false;
 
@@ -36,8 +39,8 @@ static void ButtonTimerEventHandler(EventData *eventData){
 
     // Task 1: Check for button A press
 
-    // Task 2: If A button has just been pressed
-    // The button has GPIO_Value_Low when pressed and GPIO_Value_High when released
+    // Task 2: Check if the button has GPIO_Value_Low when pressed and GPIO_Value_High when released
+
 }
 ```
 
