@@ -1,3 +1,5 @@
+An example of this program run is shown below with different types of inputs and their outcomes.
+
 ```c
 #include <stdio.h>  
 #include <string.h> 
@@ -148,4 +150,55 @@ Inside end_integer_input:
 Inside main: 
 - Extra condition is added to make sure only positive real numbers call generate_sequence
 
-An example of this program run is shown below with different types of inputs and their outcomes.
+
+Solution to exercise two:
+
+```c
+// Button A state variable, set to button not-pressed
+static GPIO_Value_Type currentButtonAState = GPIO_Value_High;
+
+// Termination state
+volatile sig_atomic_t terminationRequired = false;
+
+static void ButtonTimerEventHandler(EventData *eventData){
+    bool buttonAPressed = false;
+
+    if (ConsumeTimerFdEvent(buttonPollTimerFd) != 0) {
+        terminationRequired = true;
+	return;
+    }
+
+    // Task 1: Check for button A press
+    GPIO_Value_Type newButtonAState;
+    int result = GPIO_GetValue(buttonAGpioFd, &newButtonAState);
+    if (result != 0) {
+	printf("ERROR: Could not read button GPIO: %s (%d).\n", strerror(errno), errno);
+	terminationRequired = true;
+	return;
+    }
+
+    // Task 2: Check if the button has GPIO_Value_Low when pressed and GPIO_Value_High when released
+    if (newButtonAState != currentButtonAState) {
+        if (newButtonAState == GPIO_Value_Low) {
+            printf("Button A pressed!\n");
+	    buttonAPressed = true;
+	}else {
+	    printf("Button A released!\n");
+	}
+	
+        // Update the static variable to use next time
+	currentButtonAState = newButtonAState;
+   }
+}
+```
+
+This is the full program for handling button A presses from the Azure Sphere board.
+
+Task 1:
+- newButtonAState declaration to store the file descriptor for GPIO button
+- result will store the current button status
+- The result is then checked if the GPIO button connection is successful before use, if failed then application is terminated
+
+Task 2:
+- First only perform the task if there is a change in button state
+- Then make sure to confirm the state of the button and update the state variable to reflect it
