@@ -5,24 +5,28 @@ This section will show what can be done to keep your devices as secure as possib
 ## Azure Sphere: Security and Safety Precautions
 
 The Azure Sphere platform has built-in layered security. These are the principles it adheres to:
--	Hardware-based root of trust to prevent forgery or spoofing
--	Renewable Security
--	Dynamic Compartments to limit the spread of errors and hardware issues as well as encryption of data
--	Defence in Depth to analyse that each OS layer before it is secured to continue
--	Small Trusted Computing Base where only Microsoft approved systems such as the Security Monitor and the SOC’s Pluton runtime and subsystem are trusted for use
--	Password-less Authentication is only achieved through verified certificates for device communication
--	Error Reporting, to communicate as early as possible before a potential problem may occur
+- Hardware-based root of trust to prevent forgery or spoofing
+- Renewable Security
+- Dynamic Compartments to limit the spread of errors and hardware issues as well as encryption of data
+- Defence in Depth to analyse that each OS layer before it is secured to continue
+- Small Trusted Computing Base where only Microsoft approved systems such as the Security Monitor and the SOC’s Pluton runtime and subsystem are trusted for use
+- Password-less Authentication is only achieved through verified certificates for device communication
+- Error Reporting, to communicate as early as possible before a potential problem may occur
+- Add a return status to all functions
+- use safe C runtime functions such as strncpy (as seen in a previous example)
+- Validate data inputs (values and sizes)
+- Allocate all resources that are going to be used at the start such as hardware and memory (as mentioned in a previous section)
 
 You can read more about these principles here: [Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
 
 
 The Azure Sphere platform has many features to protect devices connected to a Tenant and the cloud. These include:
 
--	Containerised software, all programs developed is run on a Docker Container once uploaded onto a board which will help minimise dependencies as part of Dynamic Compartments
--	Secure Boot onto the OS of the board to view outputs or the debug console
--	Frequent Azure Sphere OS security updates by Microsoft as part of the Renewable Security aspect
--	Flash (storage) Space is locked once the ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
--	Hardware Firewalls to keep individual components safe from attacks as part of Dynamic Compartments
+- Containerised software, all programs developed is run on a Docker Container once uploaded onto a board which will help minimise dependencies as part of Dynamic Compartments
+- Secure Boot onto the OS of the board to view outputs or the debug console
+- Frequent Azure Sphere OS security updates by Microsoft as part of the Renewable Security aspect
+- Flash (storage) Space is locked once the ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
+- Hardware Firewalls to keep individual components safe from attacks as part of Dynamic Compartments
 
 
 ## Best Practices for Secure and Safe IoT
