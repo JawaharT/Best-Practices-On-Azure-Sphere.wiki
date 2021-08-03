@@ -5,7 +5,7 @@ This section is devised to show how you can better optimise your code for the ef
 ## Pointers and References
 
 Important to understand this concept as it forms the basics of C language.
-A pointer stores the memory address of the variable whereas a reference refers to an alias for a variable. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator.
+A pointer stores the memory address of the variable whereas a reference refers to an alias for a variable which C does not support. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator.
 
 Example 1: Represent an array as a pointer
 
@@ -16,13 +16,13 @@ Non-ideal Way:
 
 int main(){
     // Not meant to work
-    int *size = 5;
-    int *general_array[size];
+    const int size = 5;
+    int general_array[4]; // Valid indexes are 0,1,2 and 3 only
 
     for (int temp = 0; temp < size; temp++){
-       // Access violation occurs here
-       general_array[temp] = temp;
-       printf("%d ", general_array[temp]); 
+        // Access violation occurs when out of bounds occurs when temp = 4
+        general_array[temp] = temp;
+        printf("%d ", general_array[temp]); 
     }
     return 0;
 }
@@ -34,21 +34,20 @@ Ideal Way is to Fix general_array initialisation without using a pointer:
 #include <stdio.h>
 
 int main(){
-    int size = 5; 
+    const int size = 5; 
     int general_array[size]; 
  
     for (int temp = 0; temp < size; temp++){ 
         general_array[temp] = temp;
         printf("%d " , general_array[temp]);
-    
     }
     return 0;
 }
 ```
 
-This will prevent the access violation presented as the array should not be initialised as a pointer. This example will prevent the ArrayOutOfBounds exception caused by a buffer overflow because the general_array’s size is depicted by a constant.
+This will prevent the access violation presented as the array should not be initialised as a pointer and general_array should be the same size as the loop bounds. This example will prevent the ArrayOutOfBounds exception caused by a buffer overflow because the general_array’s size is depicted by a constant.
 
-Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. These are very difficult to detect as programs can continue to run as normal but will cause problems elsewhere. The best method to handle this error is to use debuggers such as GNU’s GDB to backtrack into the core file that is dumped by your program to find the problematic memory reference and fix it from there.
+Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. These are very difficult to determine the cause as programs will completely crash. The best method to handle this error is to use debuggers such as GNU’s GDB to backtrack into the core file that is dumped by your program to find the problematic memory reference and fix it from there.
 
 ## Heap Management
 
@@ -101,7 +100,9 @@ Azure Sphere has a built-in memory management unit inside the ARM processors whi
 
 ## Speed optimisation better than size optimisation
 
-In most cases, it is important to minimise work inside loops by using as many constants as possible. The best method to optimise for speed is to factorise the loop counter and store it as a temporary constant. This can dramatically speed up calculations inside loops as well as making sure RAM usage is minimal.
+It is important to optimise your code because it will improve code quality and efficiency. But balancing it without compromise to code readability and performance (more on this in a later section). The best way to start optimising involves writing a solution that works first then it can be written smaller with more memory efficient algorithm (optimisation). This involves performing more operations with the minimum amount of memory usage required. The compiler in Azure Sphere contains optimisations flags. Once turned on they make the compiler attempt to improve performance at compile time expense as well as try to debug the program. The optimisation is completed by the compiler's knowledge of the program. 
+
+In most cases, it is important to minimise work inside loops by using as many constants as possible. The best method to optimise for speed is to factorise the loop counter and store it as a temporary constant. This can dramatically speed up calculations inside loops as well as making sure RAM usage is minimal. But since the example provided is small, the compiler will probably optimise the code anyway. 
 
 Example 3: Minimise loop calculations
 
@@ -111,7 +112,7 @@ Non-ideal way:
 #include <stdio.h>
 
 void main(void){
-    int size = 250;
+    const int size = 250;
     int arr[size];
     
     // Only used once so not very elegant
@@ -146,7 +147,7 @@ If the constants remain in global or local scope, it can optimise the runtime of
 
 Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Whereas polling is a software protocol designed to only check if a peripheral has communicated to the CPU during its allocated time period (timer).
 
-In desktop applications it is standard to use Interrupts and wait for any hardware response. However Azure Sphere does not have access to Interrupts due to security access problems that it will cause. So development of high level applications in Azure Sphere will have to be completed via software polling even though it is not the most efficient method.
+Desktop Application Interrupts are tasks handled by low level parts of the operating system. They then are queued before called by the OS before analysed by the application. Interrupts wait for any hardware response unlike polling. However Azure Sphere does not have access to Interrupts due to security access problems that it will cause. So development of high level applications in Azure Sphere will have to be completed via software polling even though it is not the most efficient method.
 
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
