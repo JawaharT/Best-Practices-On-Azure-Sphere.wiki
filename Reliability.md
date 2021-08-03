@@ -22,13 +22,24 @@ To keep an embedded system reliable for as long as possible it is important as a
 
 - Enable 'cloud-test' command which will also disable the C GDB debugger to put the board onto its deployment state
 
+- Obtain run-time telemetry to remotely diagnose any devices
+
+- Also its ideal to update devices in the field to fix existing or to provide new functionality
+
 ## What are Watchdog Timers?
 
 These are simple countdown timers after a specific time interval has elapsed inside the SOC, if the board has gone beyond its intended usage. For example, if the program has executed incorrectly, corrupted data or memory. Watchdog Timers can also be useful to detect software anomalies and automatically reset the board if any are detected, especially if the hardware is used in harsh environments. 
 
 ## Testing
 
-Testing is an important aspect of software and hardware development, this is because it provides analytics on whether or not to trust the device when deployed. Testing from a software standpoint is important to consider the Test-Driven Development (TDD) approach. This approach suggests writing tests before the algorithm itself because it provides the baseline for finding any possible errors or missing requirements which will ensure that that it works as intended once solved. However Azure Sphere development does not work in a similar way to desktop applications, sometimes it may or may not be possible to write programs that can have unit tests written without significantly changing the software itself (hard in a C environment to perform). But if it is possible to write your code that can be tested with unit tests then it is recommended. However hardware testing is more appropriate, where the code is uploaded to an embedded system (PCB), external mechanisms can be developed to test the original system that has been designed. These hardware tests can range from simple multimeter tests to make sure components like Inductors, Capacitors, and resistors work to Monitor Input Lag tools for measuring input latency on computer screens.
+Testing is an important aspect of software and hardware development, this is because it provides analytics on whether or not to trust the device when deployed. Testing from a software standpoint is important to consider the Test-Driven Development (TDD) approach. This approach suggests writing tests before the algorithm itself because it provides the baseline for finding any possible errors or missing requirements which will ensure that that it works as intended once solved. 
+
+However Azure Sphere development does not work in a similar way to desktop applications, sometimes it may or may not be possible to write programs that can have unit tests written around functions without significantly changing the software itself (hard in a C environment to perform).
+
+### For Embedded Systems
+Create long-term test environments for specific staged releases. Also create an environment with no debug facilities with telemetry. But if it is possible to write your code that can be tested with unit tests then it is recommended.
+
+However hardware testing is more appropriate, where the code is uploaded to an embedded system (PCB), external mechanisms can be developed to test the original system that has been designed. These hardware tests can range from simple multimeter tests to make sure components like Inductors, Capacitors, and resistors work to Monitor Input Lag tools for measuring input latency on computer screens.
 
 ## Summary
 
