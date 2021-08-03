@@ -8,15 +8,16 @@ This tutorial will guide you through the Azure Sphere platform as well as the ba
 
 ## What is C?
 
-C is a high level compiler based programming language that is used for desktop and embedded systems development. C unlike other high level languages provides the developer the ability to have finer control over memory and efficiency which is ideal for microcontrollers with very limited resources like Azure Sphere. One of the main reasons for this is because other higher-level programming languages such as Python are far too large for optimisation on low power and high performance. If you are coming from another programming language such as Python or JavaScript, it is also important to understand Assembly language. so here are the main differences between C and Assembly which are summarised below:
+C is an intermediate level compiler based programming language that is used for desktop and embedded systems development. C unlike high level languages provides the developer the ability to have finer control over memory and efficiency which is ideal for microcontrollers with very limited resources like Azure Sphere. One of the main reasons for this is because many high level languages are interpreted rather than linked to the compiler to run natively. If you are coming from another programming language such as Python or JavaScript, you might also want a further understanding the differences of C and Python:
 
-### Assembly:
 
+### Python:
 |Advantages|Disadvantages|
 |---|---|
-|Hardware Oriented language|Lack of portability, Assembly can be different between microcontroller architectures|
-|Not required to keep track of individual memory locations on the register|Difficult to debug|
-|Fast in execution time|Complex and difficult to read syntax|
+|Has native object oriented programming features|First compiled into bytecode before interpreted by C|
+|Easy to implement complex data structures and easy to read programs|Due to its interpreted nature, errors show during runtime and will stop the program in completely, not ideal in IoT|
+|Many built-in libraries|Slow execution time|
+
 
 ### C:
 
