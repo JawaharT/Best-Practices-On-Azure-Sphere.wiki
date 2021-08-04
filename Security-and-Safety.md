@@ -12,10 +12,7 @@ The Azure Sphere platform has built-in layered security. These are the principle
 - Small Trusted Computing Base where only Microsoft approved systems such as the Security Monitor and the SOC’s Pluton runtime and subsystem are trusted for use
 - Password-less Authentication is only achieved through verified certificates for device communication
 - Error Reporting, to communicate as early as possible before a potential problem may occur
-- Add a return status to all functions
-- use safe C runtime functions such as strncpy (as seen in a previous example)
-- Validate data inputs (values and sizes)
-- Allocate all resources that are going to be used at the start such as hardware and memory (as mentioned in a previous section)
+
 
 You can read more about these principles here: [Seven Security Principles for Highly Secured Devices](https://docs.microsoft.com/en-us/azure-sphere/product-overview/what-is-azure-sphere)
 
@@ -31,9 +28,18 @@ The Azure Sphere platform has many features to protect devices connected to a Te
 
 ## Best Practices for Secure and Safe IoT
 
+There are multiple ways to secure IoT devices here are some:
+
+- Add a return status to all functions
+- use safe C runtime functions such as strncpy (as seen in a previous example)
+- Validate data inputs (values and sizes)
+- Buffer Validation
+- Allocate all resources that are going to be used at the start such as hardware and memory (as mentioned in a previous section)
+- Certificates to validate other systems connected
+
 ### Data input validation
 
-It is important in C to distinguish between data types as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
+It is important in C to distinguish between data types and bounds checking as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
 
 ```c
 
