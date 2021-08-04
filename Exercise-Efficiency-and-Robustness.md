@@ -20,7 +20,7 @@ int end_integer_input(){
 } 
 
 void generate_sequence(*end_pos){ 
-    int *fib_sequence[end_pos]; 
+    int *fib_sequence[end_pos]; // array of int pointer 
     fib_sequence[0] = 0; 
     printf("%d ", 0); 
     if (end_pos >= 1){ 
@@ -40,7 +40,7 @@ int main(){
 }
 ```
 
-The main issue with this program is the Int Data Type size limitation which means after the 47th index of the sequence the numbers are too large to be held inside four bytes (Int data type definition) which leads to what is called an overflow. To prevent this from happening, the use of the Long data type is better as it can hold number larger than 32767.
+The main issue with this program is the Int Data Type size limitation which means after the 47th index of the sequence the numbers are too large to be held inside Int data type which leads to what is called an overflow. To prevent this from happening, the use of the Long data type is better as it can hold number larger than Int data type.
 
 
 In the second exercise of this section, we will develop a program to read the gyro sensor on board the Azure Sphere AVNET MT3620 board revision one. The code below is an incomplete start for a particular section to read the gyro sensor inside the board. The commented notes will provide guidance on tasks to complete this exercise.
