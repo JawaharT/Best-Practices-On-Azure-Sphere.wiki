@@ -8,14 +8,14 @@ This tutorial will guide you through the Azure Sphere platform as well as the ba
 
 ## What is C?
 
-C is an intermediate level compiler based programming language that is used for desktop and embedded systems development. C unlike high level languages provides the developer the ability to have finer control over memory and efficiency which is ideal for microcontrollers with very limited resources like Azure Sphere. One of the main reasons for this is because many high level languages are interpreted rather than linked to the compiler to run natively. If you are coming from another programming language such as Python or JavaScript, you might also want a further understanding the differences of C and Python:
+C is an intermediate-level compiler-based programming language that is used for desktop and embedded systems development. C unlike high-level languages provides the developer the ability to have finer control over memory and efficiency which is ideal for microcontrollers with very limited resources like Azure Sphere. One of the main reasons for this is because many high-level languages are interpreted rather than linked to the compiler to run natively. If you are coming from another programming language such as Python or JavaScript, you might also want a further understanding of the differences between C and Python:
 
 
 ### Python:
 |Advantages|Disadvantages|
 |---|---|
-|Has native object oriented programming features|First compiled into bytecode before interpreted by C|
-|Easy to implement complex data structures and easy to read programs|Due to its interpreted nature, errors show during runtime and will stop the program in completely, not ideal in IoT|
+|Has native object-oriented programming features|First compiled into bytecode before interpreted by C|
+|Easy to implement complex data structures and easy to read programs|Due to its interpreted nature, errors show during runtime and will stop the program completely, not ideal in IoT|
 |Many built-in libraries|Slow execution time|
 
 
@@ -27,4 +27,4 @@ C is an intermediate level compiler based programming language that is used for 
 |It performs the same task all the time so there is no need for any hardware changes|Changing program may mean change of hardware|
 |Low cost of development and build|Only supports the hardware it was designed for|
 
-In addition to the tables above, C converts human readable programs into machine language (combination of zeros and ones) in an optimised manner due to it compiled nature. This increases performance in embedded systems. Other languages rely on large libraries which means they use more memory whereas C does not, so its more ideal for small embedded systems. C is, therefore, the perfect middle-ground between low and modern high-level languages. Hence this is the main language of choice for the Azure Sphere Circuit Boards.
+In addition to the tables above, C converts human-readable programs into machine language (combination of zeros and ones) in an optimised manner due to its compiled nature. This increases performance in embedded systems. Other languages rely on large libraries which means they use more memory whereas C does not, so it is more ideal for small embedded systems. C is, therefore, the perfect middle-ground between low and modern high-level languages. Hence this is the main language of choice for the Azure Sphere Circuit Boards.
