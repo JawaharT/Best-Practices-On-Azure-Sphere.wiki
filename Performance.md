@@ -39,7 +39,7 @@ Handling memory is also important for performance for small, embedded devices th
 
 The best ways of handling these memory leaks:
 - Allocate all memory that is to be used upfront
-- Free all manually allocated memory using the free method as mentioned in section 2 (heap management)
+- Free all manually allocated memory using the free function as mentioned in section 2 (heap management)
 - Use a heap debugger to keep track of assigned memory (i.e. available on modern IDEs such as VS Code)
 
 Memory leaks can be hard to find especially if there are dynamically assigned but if you are careful and consistent, they will be minimised. It is your responsibility as the developer to clean it up by freeing memory when completed with it because it is a small SOC.
@@ -91,7 +91,7 @@ int main() {
 }
 ```
 
-With the use of strncpy, we can see that the third argument limits exactly the amount to copy even if the original contains a longer string than anticipated. So it is the better string copy method to use in this particular application. It is important as an embedded systems developer to find and develop functions that always have the limited resources of the SOC in mind to avoid crashes that may not occur on the desktop.
+With the use of strncpy, we can see that the third argument limits exactly the amount to copy even if the original contains a longer string than anticipated. So it is the better string copy function to use in this particular application. It is important as an embedded systems developer to find and develop functions that always have the limited resources of the SOC in mind to avoid crashes that may not occur on the desktop.
 
 Output:
 ```console
