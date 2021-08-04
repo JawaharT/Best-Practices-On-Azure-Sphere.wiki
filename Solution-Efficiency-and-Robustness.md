@@ -1,3 +1,5 @@
+Solution to exercise 1:
+
 ```c
 #include <stdio.h> 
 
@@ -89,3 +91,52 @@ do {
 This is an overview of the issues that have been solved: 
 - The first task of reading the angular rate involves using memset, to set a section of memory with the size of three times int16 to store the raw data from the onboard gyroscope, the next line returns the sensor data in 16-bit word in two’s complement which is then stored in the previous memset for calibration purposes
 - The second task involves completing the while case, making sure to correctly validate all three axes of rotation and that 0.7 is the minimum, if not then the angular rates are calculated again, in a later section you will understand the importance of data validation as purpose of this task
+
+Solution to exercise 3:
+
+```c
+#include <stdio.h>
+
+int addLocal(int x, int y, int z){
+    // Task 1: Locally store the addition of x and y inside z
+    if (x < 0 || x > 100 || y < 0 || y > 100){
+         return -1;
+    }
+
+    z = x + y;
+    printf("Local Z = %d\n", z);
+    return 0;
+}
+
+
+int addUsingPointer(int x, int y, int* z){
+    // Task 2: Use a pointer to add x and y and store it inside z
+    *z = x + y;
+    printf("Pointer Z = %d\n", *z);
+    return 0;
+}
+
+void main(){
+    int x = 5;
+    int y = 7;
+    int z = -2;
+
+    printf("x: %d\n", x);
+    printf("y: %d\n", y);
+    printf("z: %d\n\n", z);
+
+    printf("addLocal\n");
+    addLocal(x, y, z);
+
+    printf("z in main: %d\n\n", z);
+
+    printf("addUsingPointer\n");
+    AddUsingPointer(x, y, &z);
+
+    printf("z in main: %d\n", z);
+}
+```
+
+This is an overview of the issues that have been solved:
+- The first task involves completing addLocal function, the if statement is to ensure x and y are below 100 and above 0 but it will still produce a valid addition even if not present. However z itself is not updated in main, hence z remains as -2 even after addlocal is called.
+- The second task involves using z as a pointer to store the value of the addition. But after its been called, z continues to be 12 unlike the first task. However the same if statement as in task one could also be applied as long as the sum of x and y are not too beyond the limits of the int data type.
