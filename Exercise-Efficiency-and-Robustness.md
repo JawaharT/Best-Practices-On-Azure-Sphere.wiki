@@ -76,7 +76,7 @@ In this third exercise we will develop a program to add numbers using pointers a
 ```c
 #include <stdio.h>
 
-int AddLocal(int x, int y, int z){
+int addLocal(int x, int y, int z){
     // Task 1: Locally store the addition of x and y inside z
 
     printf("Local Z = %d\n", z);
@@ -84,7 +84,7 @@ int AddLocal(int x, int y, int z){
 }
 
 
-int AddUsingPointer(int x, int y, int* z){
+int addUsingPointer(int x, int y, int* z){
     // Task 2: Use a pointer to add x and y and store it inside z
 
     printf("Pointer Z = %d\n", *z);
@@ -96,19 +96,19 @@ void main(){
     int y = 7;
     int z = -2;
 
-    printf("Contents of x: %d\n", x);
-    printf("Contents of y: %d\n", y);
-    printf("Contents of z: %d\n\n", z);
+    printf("x: %d\n", x);
+    printf("y: %d\n", y);
+    printf("z: %d\n\n", z);
 
-    printf("AddLocal\n");
-    AddLocal(x, y, z);
+    printf("addLocal\n");
+    addLocal(x, y, z);
 
-    printf("Contents of z in main: %d\n\n", z);
+    printf("z in main: %d\n\n", z);
 
-    printf("AddUsingPointer\n");
-    AddUsingPointer(x, y, &z);
+    printf("addUsingPointer\n");
+    addUsingPointer(x, y, &z);
 
-    printf("Contents of z  in main: %d\n", z);
+    printf("z in main: %d\n", z);
 }
 ```
 
