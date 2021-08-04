@@ -13,11 +13,26 @@ This can be achieved through multiple ways by the developer (not completed autom
 
 ## Deterministic behaviour
 
-In IoT, deterministic behaviour can be linked to performance which varies between the kind of device. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected. For example thermostats have to be deterministic to check the temperature of a given area within a specific time range and react by accordingly (increase temperature if too cold).
+In IoT, deterministic behaviour can be linked to performance which varies between the kind of device. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected during a provided time window. For example, thermostats have to be deterministic to check the temperature of a given area within a specific time range and react accordingly (increase temperature if too cold).
 
-### Examples of real-time and non-real-time systems for Performance
+### Examples of real-time and non-real-time systems
 
+Real-time systems:
 
+|Industry|Applications|
+|---|---|
+|Healthcare|Surgical Robots, Patient monitoring, Epidemic Trackers|
+|Aviation|Satellite Tracking systems, Flight Simulators|
+|Transportation|Autopilot system in self-driving cars, Navigation systems|
+|Military|Radar systems, Antimissile systems|
+
+Pandemic trackers for predicting the spread of a virus are real-time because they use current data (including time and stage of virus) for most likely scenarios. Furthermore, the consumer application for citizens uses contact tracing which must provide alerts to other contacts if tested positive. Satellite Tracking systems for Navigation are real-time because they need to pinpoint exactly where the source signal is to provide accurate timely guidance to the destination as well as track progress (in any industry from flights to cars). Antimissile systems need to determine and accurately predict the missile trajectory which can only be achieved through understanding the real-time sensor telemetry to prevent them from the target.
+
+Non-Real-time systems:
+
+Most systems under this category are not related to embedded systems such as software applications like Internet forums, email, and accounting programs.
+
+There are hybrid systems that can be considered to be both real-time and non-real-time such as web applications for auctions. Auction web applications are real-time because objects can only be sold which can only be determined by bids during the session, however, they can also be non-real-time as an auction can be created anytime. 
 
 ## Handling Memory
 Handling memory is also important for performance for small, embedded devices that have very little RAM onboard. It is important to have no memory leaks, these occur specifically when a program incorrectly manages memory allocations such as running code not being able to access objects in memory. This can lead to slow performance as there is a memory block that is being wasted. if not handled correctly, the program itself will crash.
@@ -30,7 +45,7 @@ The best ways of handling these memory leaks:
 Memory leaks can be hard to find especially if there are dynamically assigned but if you are careful and consistent, they will be minimised. It is your responsibility as the developer to clean it up by freeing memory when completed with it because it is a small SOC.
 
 ## Use of built-in functions
-There is no need to reinvent the wheel if not required, saves development time and can be safer to use than creating a unique version. This will increase performance because the codebase is reduced, which leads to the compiler running the program faster. Also it is important to understand the minute differences between these built-in functions for example, the strcpy and strncpy functions which have very similar purposes (i.e. are used to copy the contents of one string variable to another) but strncpy is clearly the better choice for embedded systems. The examples below will justify this choice.
+There is no need to reinvent the wheel if not required, saves development time and can be safer to use than creating a unique version. This will increase performance because the codebase is reduced, which leads to the compiler running the program faster. Also, it is important to understand the minute differences between these built-in functions, for example, the strcpy and strncpy functions which have very similar purposes (i.e. are used to copy the contents of one string variable to another) but strncpy is clearly the better choice for embedded systems. The examples below will justify this choice.
 
 Use of strcpy: 
 ```c
