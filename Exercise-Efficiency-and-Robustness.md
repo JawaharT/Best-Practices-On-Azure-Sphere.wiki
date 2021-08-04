@@ -71,4 +71,45 @@ do {
 } while ();
 ```
 
+In this third exercise we will develop a program to add numbers using pointers and compare them with localised version. The code below is incomplete, the commented notes will provide guidance on tasks to complete this exercise.
+
+```c
+#include <stdio.h>
+
+int AddLocal(int x, int y, int z){
+    // Task 1: Locally store the addition of x and y inside z
+
+    printf("Local Z = %d\n", z);
+    return 0;
+}
+
+
+int AddUsingPointer(int x, int y, int* z){
+    // Task 2: Use a pointer to add x and y and store it inside z
+
+    printf("Pointer Z = %d\n", *z);
+    return 0;
+}
+
+void main(){
+    int x = 5;
+    int y = 7;
+    int z = -2;
+
+    printf("Contents of x: %d\n", x);
+    printf("Contents of y: %d\n", y);
+    printf("Contents of z: %d\n\n", z);
+
+    printf("AddLocal\n");
+    AddLocal(x, y, z);
+
+    printf("Contents of z in main: %d\n\n", z);
+
+    printf("AddUsingPointer\n");
+    AddUsingPointer(x, y, &z);
+
+    printf("Contents of z  in main: %d\n", z);
+}
+```
+
 For a version of the correct solutions and an explanation for the differences [click here](Solution-Efficiency-and-Robustness). 
