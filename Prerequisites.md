@@ -44,6 +44,36 @@ There are multiple different PCB boards available to get started such as Version
 ![Mini Dev Board](media/azure-sphere-mini-dev-board.png)
 
 
-# How to set up an Azure Sphere?
+# How to set up an Azure Sphere Board?
 
 The setup steps are available here: [Azure Sphere claim of device](https://docs.microsoft.com/en-us/azure-sphere/install/claim-device?tabs=cliv2beta)
+
+
+# Azure Sphere Beginner Basics
+
+## What is CMake?
+CMake is a cross-platform software for build automation of compiler-independent systems. It is traditionally used to build files for systems that do not run typical operating systems such as Windows, Linux, or macOS.
+
+## What is the structure of an Azure Sphere high-level application?
+In any Azure Sphere application, it is important to include these files:
+
+|File|Purpose|
+|---|---|
+|CMakeLists.txt|Defines instructions for source files to be placed inside project root directory|
+|launch.vs.json|Defines debugger which generated during launch|
+|app-manifest.json|Defines web app credentials, important when connecting to Azure IoT Central/Hub|
+|CMakeFiles|Defines Azure Sphere extensions to CMake|
+|CMakeCache.txt|A configuration file created as a result of the build from CMakeLists.txt|
+
+## What are .c and .h files?
+C files contain the source code written by the developer whereas h files are prewritten for the compiler (i.e, contain no source code and only have function prototypes, type definitions, define statements that are used in its corresponding c file).
+
+## What happens after "Start with debugging" is enabled?
+- Project is built using CMakeLists.txt to create the files for Azure Sphere to run
+- CMake decides if a new build is necessary if so, the result can be seen in the output window
+- A new Docker Image (a container for all the project's dependencies) is created before deploying it to the board
+- Output can then be displayed inside the IDE Debug Console window i.e, Log_Debug or snprintf comments can also be viewed
+
+## What happens after "Start without debugging" is enabled?
+- The same process as "Start with debugging" occurs
+- Next, the application runs automatically without the Debug Console Window
