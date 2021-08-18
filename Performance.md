@@ -13,7 +13,7 @@ This can be achieved through multiple ways by the developer (not completed autom
 
 ## Deterministic behaviour
 
-In IoT, deterministic behaviour can be linked to performance which varies between the kind of device. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected during a provided time window. For example, thermostats have to be deterministic to check the temperature of a given area within a specific time range and react accordingly (increase temperature if too cold).
+In IoT, deterministic behaviour can be linked to performance which varies between the kind of device created. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected during a provided time window. For example, thermostats have to be deterministic to check the temperature of a given area within a specific time range and react accordingly (increase temperature if too cold).
 
 ### Examples of real-time and non-real-time systems
 
