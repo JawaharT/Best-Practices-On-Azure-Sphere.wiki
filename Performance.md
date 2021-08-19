@@ -1,51 +1,62 @@
 ## Introduction
-In this section, you will learn the important aspects of keeping a high performance of your system as you want to balance it with longevity. This is achieved by using the limited resources as and when required and taking advantage of the architecture of the system. Moreover, with the Azure Sphere, the best and simplest way is to manage memory and use built-in modules. These best practices will guide you to manage an embedded system as most have to rely on none or passive cooling.
+In this section, you will learn the important aspects of performance for embedded systems. This is achieved by using the limited resources as and when required and taking advantage of the architecture of the system. Moreover, with the Azure Sphere, the best and simplest way is to manage memory and use built-in modules. These best practices will guide you to manage an embedded system as most have to rely on none or passive cooling.
 
 ## Why Is Performance Important?
-Performance is an important aspect of IoT devices and due to the limited resources available, it can be difficult to get the most out of them. One such example is to consider how power is managed throughout an embedded system designed to last longer than conventional devices (i.e., 10 years).
+In general, performance is an important aspect to devices and systems but due to the limited resources available to embedded systems, it is important to utilise every aspect. For example, the balance between performance and energy savings (as part of power management) in high-level applications. In Azure Sphere It is possible to use power profiles to specify the degree of stability you would like as part of your application:
 
-This can be achieved through multiple ways by the developer (not completed automatically by SphereOS): 
+- PowerSaver: Low performance for power longevity 
 
-- Limit communication with the device in chunks (send all information to the cloud at once). This is especially useful for low power or long-range applications
-- When not running and if running on batteries send the device to deep sleep which will save memory state into flash storage, to save power as well
+- Balanced: Performance and power is equal with respect to system load 
+
+- HighPerformance: High power consumption for optimum performance 
+
+
+There are methods the developer can perform such as: 
+
+- For all systems not necessarily limited to embedded systems and depending on your application, it is a good idea to limit remote communication, using the doctrine: “chunky not chatty”. Chunky refers to one large device call as oppose to chatty which means calling your device repeatedly over a short time period
+
+- When not being used to its full extent or running on batteries it is best if the developer saves memory state inside flash storage before sending the device to deep sleep. In Azure Sphere, the developer can put the device into a power-down state (penultimate state to switch off) this will power down everything other than the Real-time clock and can only reawaken the device if the wakeup pin is triggered or after a specific time period has elapsed. This can be used to conserve power during uneventful periods where the device is not used
+
 - Switch off peripherals when not in use
-- It is also useful to have multi-cell battery packs in series with low current (if possible), this will mean excessive power draw is prevented from a single battery cell and ensures power is drawn evenly across all cells leading to minimal power loss
 
-## Deterministic behaviour
 
-In IoT, deterministic behaviour can be linked to performance which varies between the kind of device created. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected during a provided time window. For example, thermostats have to be deterministic to check the temperature of a given area within a specific time range and react accordingly (increase temperature if too cold).
+## Deterministic Behaviour
+
+Azure Sphere is built with the capabilities of real-time applications due to the purpose-built ARM Cortex-M processor as part of its MCU architecture. So, it is possible to develop small robots that behave deterministically using an Azure Sphere. The purpose of this section is for you to understand the possibilities and use cases of embedded systems available and take advantage of these behaviours.
+
+Deterministic behaviour can be linked to performance which varies between the kind of device. Deterministic behaviour means the code needs to be executed within a given constraint and perform correctly as expected during a provided time window, particularly through hardware.
+
+Real-time processing is through software to process data and provide an accurate output as fast as possible. Real-time systems such as the examples shown below are exhibit deterministic behaviour and some show real-time processing. 
 
 ### Examples of real-time and non-real-time systems
 
 Real-time systems:
 
-|Industry|Applications|
+|Industry|Applications (behaviour type)|
 |---|---|
-|Healthcare|Surgical Robots, Patient monitoring, Epidemic Trackers|
-|Aviation|Satellite Tracking systems, Flight Simulators|
-|Transportation|Autopilot system in self-driving cars, Navigation systems|
-|Military|Radar systems, Antimissile systems|
+|Healthcare|Surgical Robots (deterministic), Patient monitoring (real-time processing), Epidemic Trackers (real-time processing) |
+|Aviation|Satellite Tracking systems (real-time processing), Flight Simulators (real-time processing) |
+|Transportation|Autopilot system in self-driving cars (real-time processing), Navigation systems (real-time processing) |
+|Military|Radar systems (deterministic), Antimissile systems (real-time processing)|
 
-Pandemic trackers for predicting the spread of a virus are real-time because they use current data (including time and stage of virus) for most likely scenarios. Furthermore, the consumer application for citizens uses contact tracing which must provide alerts to other contacts if tested positive. Satellite Tracking systems for Navigation are real-time because they need to pinpoint exactly where the source signal is to provide accurate timely guidance to the destination as well as track progress (in any industry from flights to cars). Antimissile systems need to determine and accurately predict the missile trajectory which can only be achieved through understanding the real-time sensor telemetry to prevent them from the target.
+Epidemic tracker applications for citizens that use contact tracing use real-time processing to send alerts to other contacts in the case of a positive test, for quarantine purposes as well as to contain the spread of the virus. Satellite Tracking systems for Navigation use real-time processing because they need to pinpoint exactly where the source signal is to provide accurate timely guidance to the destination as well as track progress (in any industry from flights to cars). Antimissile systems need to determine and accurately predict the missile trajectory which can only be achieved through real-time sensor telemetry processing to prevent missiles from reaching the target.
 
 Non-Real-time systems:
 
 Most systems under this category are not related to embedded systems such as software applications like Internet forums, email, and accounting programs.
 
-There are hybrid systems that can be considered to be both real-time and non-real-time such as web applications for auctions. Auction web applications are real-time because objects can only be sold which can only be determined by bids during the session, however, they can also be non-real-time as an auction can be created anytime. 
-
 ## Handling Memory
-Handling memory is also important for performance for small, embedded devices that have very little RAM onboard. It is important to have no memory leaks, these occur specifically when a program incorrectly manages memory allocations such as running code not being able to access objects in memory. This can lead to slow performance as there is a memory block that is being wasted. if not handled correctly, the program itself will crash.
+Handling memory is also important for performance for small, embedded devices that have very little RAM onboard. It is important to have no memory leaks, these occur specifically when a program incorrectly manages memory allocations such as running code not being able to access objects in memory. This can lead to crashes as there is a memory block that is being wasted. if not handled correctly.
 
 The best ways of handling these memory leaks:
 - Allocate all memory that is to be used upfront
 - Free all manually allocated memory using the free function as mentioned in section 2 (heap management)
 - Use a heap debugger to keep track of assigned memory (i.e. available on modern IDEs such as VS Code)
 
-Memory leaks can be hard to find especially if there are dynamically assigned but if you are careful and consistent, they will be minimised. It is your responsibility as the developer to clean it up by freeing memory when completed with it because it is a small SOC.
+Memory leaks can be hard to find especially if there are dynamically assigned but it is important to ensure that there are no memory leaks. This is your responsibility as the developer to clean it up by freeing memory when completed with it or during application exit.
 
 ## Use of built-in functions
-There is no need to reinvent the wheel if not required, saves development time and can be safer to use than creating a unique version. This will increase performance because the codebase is reduced, which leads to the compiler running the program faster. Also, it is important to understand the minute differences between these built-in functions, for example, the strcpy and strncpy functions which have very similar purposes (i.e. are used to copy the contents of one string variable to another) but strncpy is clearly the better choice for embedded systems. The examples below will justify this choice.
+There is no need to reinvent the wheel if not required, saves development time and can be safer to use than creating a unique version. This will ensure a small codebase that you can be confident that there will be no memory leaks if the correct version that considers memory presence is used. Also, it is important to understand the small differences between these built-in functions, for example, the strcpy and strncpy functions which have very similar purposes (i.e. are used to copy the contents of one string variable to another) but strncpy is clearly the better choice for embedded systems. The examples below will justify this choice.
 
 Use of strcpy: 
 ```c
@@ -66,7 +77,7 @@ int main() {
 
 ```
 
-It is better to use the strncpy function because the strcpy is insecure as it will cause a buffer overrun as it will want to create a copy inside less space allocated to copy. But in this instance the behaviour is unspecified so there is a high chance that the program could crash in an embedded system where the memory is limited. But on the desktop it still works as shown below.
+For embedded systems, strncpy is the best function to use for copying a string. This is because strncpy will only copy a portion of the string if the destination string length is less than the source string, which will prevent a buffer overflow inside the destination string. 
 
 Output:
 ```console
@@ -102,11 +113,11 @@ String
 Strncpy has its third argument as six even though the string size allocation is seven because strings are considered as a one-dimensional array of characters which is expressed below:
 
 ```c
-
-// ‘\0’ - denotes the end of the string, so a six character string requires size 7 array
+// This is to show that a string is seen as a collection of individual characters, not as a specific string data type in C 
+// ‘\0’ - denotes the end of the string, so a six-character string requires a size 7 array
 char original[] = {'S', 't', 'r', 'i', 'n', 'g', '\0'};
 
 ```
 
 ## Summary
-To summarise this section provides a glimpse into how you could manage the performance of your device without compromising on its longevity. This can be achieved by keeping in mind simple guidelines such as limiting communication to when it is required as well as the importance of understanding the built-in functions available and their capabilities. These can reduce heat generated by the SOC and lead to the longevity of a system.
+To summarise this section provides details into how you could manage the performance of your Azure Sphere device. Specific C best practices to use inside your applications such as the best built-in functions for embedded solutions for optimum memory management. The basics of real-time systems, real-time processing, and deterministic behaviours and their purpose are also described.
