@@ -30,7 +30,7 @@ The Azure Sphere platform has many features to protect devices connected to a Te
 
 There are multiple ways to secure IoT devices here are some:
 
-- Add a return status to all functions
+- Add a return status to all functions because C does not have built-in exception handling, it is ideal to create your own errors for easier debugging purposes
 - use safe C runtime functions such as strncpy (as seen in a previous example)
 - Validate data inputs (values and sizes)
 - Buffer Validation
@@ -39,19 +39,20 @@ There are multiple ways to secure IoT devices here are some:
 
 ### Data input validation
 
-It is important in C to distinguish between data types and bounds checking as seen below especially when using printf function. The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
+It is important in C to distinguish between data types and bounds checking as seen below especially when using printf function to prevent buffer overflows (keep within the buffer space). The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
 
 ```c
 
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h> 
  
 int isStrPresent(const char *code){
     int count = 0, character;
     
      for(character = 0; character < strlen(code); character++){
-        if(code[character] >= '0' && code[character] <= '9'){
+        if(isdigit(code[character])){
             count++;
         }
     }
@@ -94,12 +95,13 @@ A valid 4 digit code present.
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
  
 int isStrPresent(const char *code){
     int count = 0, character;
     
      for(character = 0; character < strlen(code); character++){
-        if(code[character] >= '0' && code[character] <= '9'){
+        if(isdigit(code[character])){
             count++;
         }
     }
