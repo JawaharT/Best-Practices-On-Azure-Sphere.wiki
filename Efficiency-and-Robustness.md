@@ -70,7 +70,7 @@ But for large-sized arrays, this can become problematic inside embedded systems 
 
 - Array is used as an argument to the sizeof operator 
 
-- An array is used as an argument to the address of operator (&) 
+- Array is used as an argument to the address of operator (&) 
 
 But it is important to remember that pointers and arrays are not the same.
 
