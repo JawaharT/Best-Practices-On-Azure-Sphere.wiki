@@ -124,23 +124,24 @@ Ideal Way:
 #include <stdio.h>
 #include <stdlib.h>
 
-void main(void){
-    int *number = (int*)malloc(sizeof(int)); // Can be performed for other data types too 
+int main(void) {
+    int* number = (int*)malloc(sizeof(int)); // Can be performed for other data types too 
 
     // Check if malloc has succeeded 
-    if (number!= NULL) { 
-    // Succeeded, assign value and continue program as normal 
-    *number = 99; 
-
-    } else {  
-        // Failed, exit program and log the issue 
+    if (number != NULL) {
+        // Succeeded, assign value and continue program as normal 
+        *number = 99;
+    }else {
+        // Failed, exit program and log the issue
+        return 0;
     }
 
     // Free allocated memory
-    if (number != NULL){ 
-        free(number); 
-        number = NULL; 
-    } 
+    if (number != NULL) {
+        free(number);
+        number = NULL;
+    }
+    return 0;
 }
 ```
 
@@ -148,6 +149,28 @@ In general, it is always common to allocate memory (malloc) manually upfront. As
 
 The built-in malloc function is used to allocate variable space inside the heap, if the number returns a NULL pointer and sets errno to EN0MEM and crashes if malloc fails, if successful on the other hand, the value is assigned and the program can continue as normal. The freeing of allocated memory inside the heap is performed similarly to checking if the initialisation was successful through the use of an if statement. In addition, it also acts as a check if the heap becomes corrupted.
 
+### Overview of Visual Studio Memory Management Diagnostic Tool
+
+This is a quick demonstration of the example above that can be run on an Azure Sphere. First open the AzureSphereHeapManagementExample inside Visual Studio, any Azure Sphere board can be used for this example. Insert a breakpoint at line 5 that contains the malloc number declaration. Enter F5 or Click on 'Debug' menu and 'Start Debugging' to run the code inside Azure Sphere. It will take a few seconds to build and deploy the application. If you are unable to deploy, please use the commands below inside a Windows Powershell with a connected Azure Sphere board to remove existing applications present on the board before continuing:
+
+```PowerShell
+azsphere device sideload delete
+azsphere device restart
+```
+
+Once begun you should see the Diagnostics Tool sidebar appear, outlining the current memory usage of the Azure Sphere board, Device Output and Autos consoles are also shown below:
+
+![Start of Example](media/HeapMemoryUsageExampleForSection2.png)
+
+Once you click F10 or 'Step Over' is clicked, you can see the pointer number will hold the value 99 (seen inside the Autos console), this means the malloc has been successful, shown below:
+
+![Memory Allocated](media/SuccessfulMemoryAllocation.png)
+
+Once you 'Step Over' again, the memory can be seen to be successfully freed with an arbitrary value, shown below:
+
+![Memory Freed](media/FreedMemory.png)
+
+This example is designed to show that Visual Studio IDE provides the diagnostics tool to help debug any memory issues as well as highlight the importance of memory as it becomes very difficult to manage memory for embedded applications.
 
 ## Speed optimisation better than size optimisation
 
