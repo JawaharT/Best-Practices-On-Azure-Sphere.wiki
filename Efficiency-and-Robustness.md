@@ -4,56 +4,101 @@ This section is devised to show how you can better optimise your code for the ef
 
 ## Pointers and References
 
-Important to understand this concept as it forms the basics of C language.
-A pointer stores the memory address of the variable whereas a reference refers to an alias for a variable which C does not support. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator.
+Important to understand this concept as it forms the basics of C language. A pointer is an object that stores a memory address. References on the other hand refer to existing variables by another name, sharing the same memory address as the existing variable but also using its own stack space but this is not possible in C. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator. The main purpose behind using a pointer is to save memory space and in return execute programs faster, this is important to keep in mind especially for embedded systems. 
 
-Example 1: Represent an array as a pointer
+Example 1: Common Mistakes and how to use Pointers in arrays
 
-Non-ideal Way:
+These are the common mistakes beginners make when attempting to understand pointers and values:
 
 ```c
-#include <stdio.h>
+// For demonstration purposes only 
 
-int main(){
-    // Not meant to work
-    const int size = 5;
-    int general_array[4]; // Valid indexes are 0,1,2 and 3 only
+#include <stdio.h> 
 
-    for (int temp = 0; temp < size; temp++){
-        // Access violation occurs when out of bounds occurs when temp = 4
-        general_array[temp] = temp;
-        printf("%d ", general_array[temp]); 
-    }
-    return 0;
+void main() { 
+    int a, *ab;
+
+    // ab is an address but a is not 
+    ab = a; // Error 
+
+    // &a is an address but *ab is not 
+    ab = &a; // Error
+} 
+```
+
+The correct version:
+
+```c
+// For demonstration purposes only 
+
+#include <stdio.h> 
+
+void main() { 
+    int a, *ab; 
+
+    // Both &a and ab are addresses 
+    ab = &a; 
+
+    // Both a and *ab values  
+    *ab = a; 
+
+    int b = 3; 
+    int *ba = &b; 
+
+    // Print 3 to console because: int *ba = &b; is equivalent to int* ba; ba = &b 
+    // Essentially creates &b and assigns it to pointer ba 
+    printf("%d", ba);   
+} 
+```
+
+A beginner may write a program that loops through an array without the use of a pointer such as an example below:
+
+```c
+#include <stdio.h> 
+
+void main(){ 
+    int general_array[5] = {0,1,2,3,4}; 
+    size_t size = sizeof(general_array)/sizeof(general_array[0]); 
+
+    for(int element = 1; element < size; element++){ 
+        printf("%d", general_array[element]); 
+    } 
+} 
+```
+
+But for large-sized arrays, this can become problematic inside embedded systems that do not have the memory size available. In addition, we can use pointers to access array elements because array variables during compilation are converted to pointers in most cases. There are two main cases whereby this may not occur: 
+
+- Array is used as an argument to the sizeof operator 
+
+- An array is used as an argument to the address of operator (&) 
+
+But it is important to remember that pointers and arrays are not the same.
+
+The ideal way to access the contents of an array using a pointer:
+
+```c
+#include <stdio.h> 
+
+void main() { 
+
+// Initalise an array 
+  int general_array[5] = {0, 1, 2, 3, 4}; 
+
+  // general_pointer is assigned the address of the second element 
+  int* general_pointer = &general_array[1];  
+
+  printf("*general_pointer = %d \n", *general_pointer);   // Prints 1 
+  printf("*(general_pointer-1) = %d \n", *(general_pointer-1));  // Prints 0 
+  printf("*(general_pointer+1) = %d", *(general_pointer+1)); // Prints 2 
 }
 ```
 
-Ideal Way is to Fix general_array initialisation without using a pointer:
+Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. If this occurs during the development of your program, you can use debuggers inside Visual Studio or Visual Studio Code to backtrack and find the memory issue. This is because they can cause complete crashes if not fixed appropriately.
 
-```c
-#include <stdio.h>
-
-int main(){
-    const int size = 5; 
-    int general_array[size]; 
- 
-    for (int temp = 0; temp < size; temp++){ 
-        general_array[temp] = temp;
-        printf("%d " , general_array[temp]);
-    }
-    return 0;
-}
-```
-
-This will prevent the access violation presented as the array should not be initialised as a pointer and general_array should be the same size as the loop bounds. This example will prevent the ArrayOutOfBounds exception caused by a buffer overflow because the general_array’s size is depicted by a constant.
-
-Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. These are very difficult to determine the cause as programs will completely crash. The best function to handle this error is to use debuggers such as GNU’s GDB to backtrack into the core file that is dumped by your program to find the problematic memory reference and fix it from there.
 
 ## Heap Management
 
-The heap is an important part of an embedded system’s RAM as it is a priority for statically stored resources. For small embedded systems the allocation and garbage collection are completed manually because of the small SOCs present on the PCBs. There can be problems if underestimated or overestimated for example it can cause runtime exceptions and wasteful use of resources respectively.
-
-The heap is managed manually through the function malloc for memory management. On the other hand, if variables or data structures are initialised automatically without malloc, it means they are saved inside the stack (i.e., Size variable inside the previous example).
+The heap is a specific part of the memory like the stack but used for dynamic storage that is managed by malloc and free functions in C. On the other hand, if variables or data structures are initialised automatically without malloc, it means they are saved inside the stack.
 
 Example 2: De-referencing value of a pointer after it has been freed from heap
 
@@ -80,27 +125,33 @@ Ideal Way:
 #include <stdlib.h>
 
 void main(void){
-    int *number = (int*)malloc(sizeof(int));
-    *number = 99;
-    
-    // Free allocated memory like this
-    if (number != NULL){
-        free(number);
-        number = NULL;
+    int *number = (int*)malloc(sizeof(int)); // Can be performed for other data types too 
+
+    // Check if malloc has succeeded 
+    if (number!= NULL) { 
+    // Succeeded, assign value and continue program as normal 
+    *number = 99; 
+
+    } else {  
+        // Failed, exit program and log the issue 
     }
+
+    // Free allocated memory
+    if (number != NULL){ 
+        free(number); 
+        number = NULL; 
+    } 
 }
 ```
 
-In general, it is always best to allocate memory manually upfront. As well as a free variable that should never be used again, and as good practice should be set to NULL, if it is ever used again an access violation exception crash will occur and can be easily fixed during development. Both program look and run very similarly but the unideal way reflects how it is easy to manage memory poorly.
+In general, it is always common to allocate memory (malloc) manually upfront. As well as a free the number variable before the system shut down or if it should never be used again, and as good practice should be set to NULL if it is ever used again an access violation exception crash will occur and can be easily fixed during development. Both programs look and run very similarly but the unideal way reflects how easy it is to manage memory poorly. 
 
-The built-in malloc function is used to allocate variable space inside the heap. Before freeing the space, it is best to check if the variable is not NULL because the heap can get fragmented and not contiguous if not appropriately completed. In addition, it also acts as a check if the heap becomes corrupted (i.e., the number is NULL). 
-
-Azure Sphere has a built-in memory management unit inside the ARM processors which is required to avoid the register overwriting assembly with variables. This will also cause problems if you need to run this program on other SOCs if memory is handled incorrectly.
+The built-in malloc function is used to allocate variable space inside the heap, if the number returns a NULL pointer and sets errno to EN0MEM and crashes if malloc fails, if successful on the other hand, the value is assigned and the program can continue as normal. The freeing of allocated memory inside the heap is performed similarly to checking if the initialisation was successful through the use of an if statement. In addition, it also acts as a check if the heap becomes corrupted.
 
 
 ## Speed optimisation better than size optimisation
 
-It is important to optimise your code because it will improve code quality and efficiency. But balancing it without compromise to code readability and performance (more on this in a later section). The best way to start optimising involves writing a solution that works first then it can be written smaller with more memory efficient algorithm (optimisation). This involves performing more operations with the minimum amount of memory usage required. The compiler in Azure Sphere contains optimisations flags. Once turned on they make the compiler attempt to improve performance at compile time expense as well as try to debug the program. The optimisation is completed by the compiler's knowledge of the program. 
+It is important to optimise your code because it will improve code quality and efficiency. But balancing it without compromise to code readability and performance (more on this in a later section). The best way to start optimising involves writing a solution that works first then it can be re-written smaller with a more memory-efficient algorithm (optimisation). This involves performing more operations with the minimum amount of memory usage required. The compiler in Azure Sphere contains optimisations flags. Once turned on they make the compiler attempt to improve performance at the compile-time expense. The optimisation is completed by the compiler's knowledge of the program. 
 
 In most cases, it is important to minimise work inside loops by using as many constants as possible. The best function to optimise for speed is to factorise the loop counter and store it as a temporary constant. This can dramatically speed up calculations inside loops as well as making sure RAM usage is minimal. But since the example provided is small, the compiler will probably optimise the code anyway. 
 
@@ -131,7 +182,7 @@ Ideal Way:
 #include <stdio.h>
 
 void main(void){
-    int size = 100;
+    const int size = 100;
     int arr[size];
 
     for(int counter = 0; counter < size; ++counter){
@@ -141,18 +192,16 @@ void main(void){
 }
 ```
 
-If the constants remain in global or local scope, it can optimise the runtime of the system in an efficient manner.
-
 ## Handling hardware interrupts and polling
 
-Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Whereas polling is a software protocol designed to only check if a peripheral has communicated to the CPU during its allocated time period (timer).
+Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Polling is a software operation where the SoC of an embedded system waits until an external device has responded for a specific duration of time (initialised by a timer).
 
-Desktop Application Interrupts are tasks handled by low level parts of the operating system. They then are queued before called by the OS before analysed by the application. Interrupts wait for any hardware response unlike polling. However Azure Sphere does not have access to Interrupts due to security access problems that it will cause. So development of high level applications in Azure Sphere will have to be completed via software polling even though it is not the most efficient function.
+Desktop Application Interrupts are tasks handled by low-level parts of the operating system. They then are queued before being called by the OS before analysed by the application. Interrupts wait for any hardware response, unlike polling. However, the development of Azure Sphere applications does not have access to hardware-based interrupts, so all external devices are handled by polling.
 
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
 ```c
-// Will not work, on its own
+// Demonstration purposes only
 
 // Poll time set in milliseconds
 struct timespec buttonPressCheckPeriod = {0, 1000000};
@@ -166,10 +215,10 @@ if (buttonPollTimer == NULL) {
 }
 ```
 
-This example is not intended to run directly. Epoll has no limitation on the number of peripherals that can be monitored and provides context on possible I/O events.
+This example is not intended to run directly.
 
 ## Summary
 
 Here you have seen how to take advantage of pointers, manage the heap inside your SOC, handle speed versus size, and poll buttons through real examples which show how to handle small systems efficiently.
 
-In the exercises coming up, printf is used to quickly display the outputs to the console, but can be translated to embedded systems depending on the hardware used. The logic in the programs and the idea behind the best practices is more important to understand as part of these exercises.
+In the exercises coming up, printf is used to quickly display the outputs to the console but can be translated to embedded systems depending on the hardware used. The logic in the programs and the idea behind the best practices are more important to understand as part of these exercises.
