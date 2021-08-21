@@ -51,7 +51,7 @@ Handling memory is also important for performance for small, embedded devices th
 The best ways of handling these memory leaks:
 - Allocate all memory that is to be used upfront
 - Free all manually allocated memory using the free function as mentioned in section 2 (heap management)
-- Use a heap debugger to keep track of assigned memory (i.e. available on modern IDEs such as VS Code)
+- Use a heap debugger to keep track of assigned memory (i.e. available on modern IDEs such as Visual Studio or Visual Studio Code)
 
 Memory leaks can be hard to find especially if there are dynamically assigned but it is important to ensure that there are no memory leaks. This is your responsibility as the developer to clean it up by freeing memory when completed with it or during application exit.
 
