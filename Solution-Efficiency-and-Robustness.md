@@ -1,4 +1,6 @@
-Solution to exercise 1:
+# Solutions
+
+## Solution to exercise 1
 
 ```c
 #include <stdio.h> 
@@ -18,12 +20,15 @@ int end_integer_input(){
 void generate_sequence(int end_pos){ 
     int fib_sequence[end_pos]; 
     fib_sequence[0] = 0; 
-    printf("%d ", 0); 
+    printf("%d ", 0);
+
     if (end_pos >= 2){ 
         fib_sequence[1] = 1; 
         printf("%d ", 1); 
+
         for(int index = 0; index < end_pos-2; index++){ 
             int next_number = fib_sequence[index] + fib_sequence[index+1]; 
+
             printf("%d ", next_number); 
             fib_sequence[index+2] = next_number; 
         } 
@@ -47,18 +52,20 @@ generate_sequence:
 This is the output displayed once the program begins with stdin as 3 and 10 respectively on a desktop console. However, on an embedded system it would be ideal to display for example on an LED scrolling display.
 
 Output when given 3 as input:
+
 ```console
 0 1 1
 ```
 
 Output when given 10 as input:
+
 ```console
 0 1 1 2 3 5 8 13 21 34 
 ```
 
 Of course, this is not a complete solution as data is completely validated, this will come in another section soon.
 
-Solution to exercise 2:
+## Solution to exercise 2
 
 ```c
 do {
@@ -89,6 +96,7 @@ do {
 ```
 
 This is an overview of the issues that have been solved: 
+
 - The first task of reading the angular rate involves using memset, to set a section of memory with the size of three times int16 to store the raw data from the onboard gyroscope, the next line returns the sensor data in 16-bit word in two’s complement which is then stored in the previous memset for calibration purposes
 - The second task involves completing the while case, making sure to correctly validate all three axes of rotation and that 0.7 is the minimum, if not then the angular rates are calculated again, in a later section you will understand the importance of data validation as purpose of this task
 
@@ -138,5 +146,6 @@ void main(){
 ```
 
 This is an overview of the issues that have been solved:
-- The first task involves completing addLocal function, the if statement is to ensure x and y are below 100 and above 0 but it will still produce a valid addition even if not present. However z itself is not updated in main, hence z remains as -2 even after addlocal is called.
-- The second task involves using z as a pointer to store the value of the addition. But after its been called, z continues to be 12 unlike the first task. However the same if statement as in task one could also be applied as long as the sum of x and y are not too beyond the limits of the int data type.
+
+- The first task involves completing addLocal function, the if statement is to ensure x and y are below 100 and above 0 but it will still produce a valid addition even if not present. However z itself is not updated in main, hence z remains as -2 even after addlocal is called
+- The second task involves using z as a pointer to store the value of the addition. But after its been called, z continues to be 12 unlike the first task. However the same if statement as in task one could also be applied as long as the sum of x and y are not too beyond the limits of the int data type

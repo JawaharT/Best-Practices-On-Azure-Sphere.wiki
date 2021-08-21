@@ -1,3 +1,7 @@
+# Exercises
+
+## Exercise one
+
 In exercise one, we will write Test Cases using Assert for the Fibonacci program developed in a previous section. It is important to be able to write simple unit test cases that test the behaviour of programs (if it is possible, as mentioned previously), this will provide a glimpse into how well these algorithms can be trusted to be reliable for the long term. Make simple changes to the Fibonacci program to easily be able to write simple test cases.
 
 For a quick reminder here is the Fibonacci program written earlier.
@@ -38,7 +42,10 @@ int main(){
 }
 ```
 
+## Exercise two
+
 As part of exercise two, develop an IP Address validator program that takes a string and checks if a valid IP address is present. Using the following conditions for IPv4 IP Addresses:
+
 - Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub> 
 - Where each X<sub>number</sub> is between 0 and 255
 

@@ -1,3 +1,7 @@
+# Exercises
+
+## Exercise one
+
 In this first exercise we will validate the number entered in the Fibonacci program to be greater than or equal to one and an integer data type.
 
 This exercise will demonstrate the ideal way to validate your inputs before use.  For instance, let's take the end_integer_input function from the Fibonacci program in a previous exercise and update it to validate user inputs to make sure they are appropriate for the generate_sequence function.
@@ -19,6 +23,8 @@ int end_integer_input(){
     return (int)number; 
 } 
 ```
+
+## Exercise two
 
 In the second exercise we will develop a program to read button A presses from the AVNET MT3620 revision one Azure Sphere board. Here is the incomplete code to begin the exercise and the commented notes will provide guidance on completing the tasks.
 

@@ -1,4 +1,8 @@
-An example of this program run is shown below with different types of inputs and their outcomes.
+# Solutions
+
+## Solution to exercise one
+
+An example of this program run is shown below with different types of inputs and their outcomes:
 
 ```c
 #include <stdio.h>  
@@ -65,6 +69,7 @@ void main(){
 ```
 
 Output with generous input (12):
+
 ```console
 0 1 1 2 3 5 8 13 21 34 55 89 
 ```
@@ -134,24 +139,27 @@ void main(){
 ```
 
 Output with not ideal input (123):
+
 ```console
 Not a Valid Integer to generate sequence
 ```
 
 This is the full program including generate_sequence, to showcase that the modifications do not require a whole software to be changed. The modifications made include
 
-Inside end_integer_input: 
+Inside end_integer_input:
+
 - Input is taken as a string 
 - Loop through each individual character in the string to make sure all are digits 
 - If the character is identified to not be a digit, the loop is broken otherwise continued until the end. Flag variable is used to keep track of the identification 
 - “Not an Integer” is displayed if a character that is not an integer is identified 
 - If it is an Integer check for only positive real numbers that are between 1 and 47 respectively otherwise exit 
 
-Inside main: 
+Inside main:
+
 - Extra condition is added to make sure only positive real numbers call generate_sequence
 
 
-Solution to exercise two:
+## Solution to exercise two
 
 ```c
 // Button A state variable, set to button not-pressed
@@ -195,10 +203,12 @@ static void ButtonTimerEventHandler(EventData *eventData){
 This is the full program for handling button A presses from the Azure Sphere board.
 
 Task 1:
+
 - newButtonAState declaration to store the file descriptor for GPIO button
 - result will store the current button status
 - The result is then checked if the GPIO button connection is successful before use, if failed then application is terminated
 
 Task 2:
+
 - First only perform the task if there is a change in button state
 - Then make sure to confirm the state of the button and update the state variable to reflect it

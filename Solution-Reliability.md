@@ -1,4 +1,6 @@
-Solution to exercise one:
+# Solutions
+
+## Solution to exercise one
 
 ```c
 #include <assert.h> 
@@ -46,7 +48,8 @@ int main() {
 } 
 ```
 
-Modifications made: 
+Modifications made:
+
 - Removed End_integer_input function, will now manually parse integers into generate_sequence 
 - Generate_sequence will now return the last Fibonacci number; this is used to compare inside the assert test
 
@@ -63,9 +66,10 @@ Test Sequence with pos 47: 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597
 Aborted 
 ```
 
-As you can see above, these tests have shown the problems with the program which can be used to improve the reliability of the system it will be part of. 
+As you can see above, these tests have shown the problems with the program which can be used to improve the reliability of the system it will be part of.
 
-Solution to exercise two:
+## Solution to exercise two
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -97,6 +101,7 @@ int main() {
 ```
 
 Output for "124.12.45.123":
+
 ```console
 A valid IPv4 address is present.
 ```
@@ -132,6 +137,7 @@ int main() {
 ```
 
 Output for "124.123.452.123":
+
 ```console
 A valid IPv4 address is not present.
 ```

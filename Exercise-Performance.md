@@ -1,3 +1,7 @@
+# Exercises
+
+## Exercise one
+
 In the first exercise, we will create a program that will check if a sequence is alphanumeric. To find out what an alphanumeric character is [click here](https://en.wikipedia.org/wiki/Alphanumeric). 
 
 ```c
@@ -7,13 +11,15 @@ In the first exercise, we will create a program that will check if a sequence is
 
 int main(){
     // Equivalent input from an embedded system, max 8 chars
-    char user_password[8] = "chj2";
+    char display_text[8] = "chj2";
     
     // Alphanumeric logic
 
     return 0;
 }
 ```
+
+## Exercise two
 
 In the second exercise we will develop the logic to initialise file descriptors of peripherals and event handlers. The tasks below require the AVNET MT3620 Azure Sphere board and the commented notes will help provide guidance on the tasks.
 
