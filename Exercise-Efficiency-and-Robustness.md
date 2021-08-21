@@ -1,4 +1,4 @@
-# Exercises
+# Exercises for Efficiency and Robustness
 
 ## Exercise one
 

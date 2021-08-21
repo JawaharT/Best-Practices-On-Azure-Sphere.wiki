@@ -1,4 +1,4 @@
-# Solutions
+# Solutions for Performance
 
 These are simple exercises through the use of built-in or Azure Sphere driver functions such as isalnum and CreateTimerFdAndAddToEpoll respectively. To show you can take advantage of the vast libraries, available to prevent reinventing the wheel and creating unnecessary complexity to your applications for Azure Sphere (which will benefit performance). The purpose of this first exercise is to show how you should validate text before displaying on screen to make sure it can be viewed as intended. However, the second exercise is designed for polling buttons on the AVNET Starter Kit Board.
 

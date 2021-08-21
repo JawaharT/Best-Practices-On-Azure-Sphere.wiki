@@ -1,4 +1,4 @@
-# Solutions
+# Solutions for Efficiency and Robustness
 
 ## Solution to exercise 1
 

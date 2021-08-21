@@ -1,4 +1,4 @@
-# Solutions
+# Solutions for Security and Safety
 
 ## Solution to exercise one
 

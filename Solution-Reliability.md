@@ -1,4 +1,4 @@
-# Solutions
+# Solutions for Reliability
 
 ## Solution to exercise one
 
