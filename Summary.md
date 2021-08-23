@@ -66,9 +66,9 @@ We also learned the importance of exit codes, as part of the example application
 
 Here is an example of its use, in case button A cannot be read:
 
-<img src="media/ButtonAExitcode.PNG"/>
+![Button A Cannot be Read](media/ButtonAExitcode.PNG)
 
-If this is the case the application will terminate and Exitcode 3 will appear in the console (as initialised in the exit_codes enum)along with a Log_Debug error message, simplifying the debugging process.
+If this is the case the application will terminate and Exitcode 3 will appear in the console (as initialised in the exit_codes enum) along with a Log_Debug error message, simplifying the debugging process.
 
 The AzureSphereDevX library is used to simplify the development of this application. There are also other pre-initialised exit codes such as during the parse of command line arguments(i.e. for IDScope retrieval from app_manifest.json), if failed the success exit code is returned:
 
