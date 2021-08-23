@@ -66,7 +66,7 @@ We also learned the importance of exit codes, as part of the example application
 
 Here is an example of its use, in case button A cannot be read:
 
-![Button A Cannot be Read](media/ButtonAExitcode.PNG)
+<img src="media/ButtonAExitcode.PNG"/>
 
 If this is the case the application will terminate and Exitcode 3 will appear in the console (as initialised in the exit_codes enum)along with a Log_Debug error message, simplifying the debugging process.
 
