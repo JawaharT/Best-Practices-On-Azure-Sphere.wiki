@@ -52,36 +52,36 @@ As part of the Efficiency and Robustness section we have learned that it is vita
 
 As part of the Performance section we have learned the importance of using the right type of built-in functions. In this screenshot, you can see multiple instances of log_debug used to print to console than the use of printf. This is because during runtime it is ideal to keep track and record what is happening internally as the application is run, whereas printf is not designed for such use. As seen below inside main.c (Log_Debug is highlighted before every significant part of the app, from errors to successes):
 
-![Log_Debug Example](media/SummaryLogDebugExample.png)
+![Log_Debug Example](media/SummaryLogDebugExample.PNG)
 
 ### Reliability
 
 As part of reliability section we have learned it is ideal to have minimal dynamically declared variables as well as specific I/O handlers. In this screenshot at the top of main.c, there are static variables initially declared for handling buttons and polls. This is because they will be used throughout the application lifetime and its important to keep them as up to date as possible. Main.c also includes a specific I/O handler for A and B buttons on the AVNET MT3620 Board (i.e. ButtonTimerEventHandler). These examples are demonstrated below:
 
-![File Descriptors and Button States](media/HandleButtons.png)
+![File Descriptors and Button States](media/HandleButtons.PNG)
 
 We also learned the importance of exit codes, as part of the example application, declared inside exit_codes.h:
 
-![Initialisation of Exit codes](media/ExitCodes.png)
+![Initialisation of Exit codes](media/ExitCodes.PNG)
 
 Here is an example of its use, in case button A cannot be read:
 
-![Button A Cannot be Read](media/ButtonAExitcode.png)
+![Button A Cannot be Read](media/ButtonAExitcode.PNG)
 
 If this is the case the application will terminate and Exitcode 3 will appear in the console (as initialised in the exit_codes enum)along with a Log_Debug error message, simplifying the debugging process.
 
 The AzureSphereDevX library is used to simplify the development of this application. There are also other pre-initialised exit codes such as during the parse of command line arguments(i.e. for IDScope retrieval from app_manifest.json), if failed the success exit code is returned:
 
-![ConfigParseCmdLineArguments DX Example](media/DX_Example_Exitcode.png)
+![ConfigParseCmdLineArguments DX Example](media/DX_Example_Exitcode.PNG)
 
 ### Security and Safety
 
 As part of the Security section we have learned that it is important to validate the application certificates. In this screenshot, you can see we connect to Azure IoT Central which specifically uses a X.509 certificate for a secure connection through the internet instead of using connection string. This is because the connection created will be mutual as both the IoT Central App and the Azure Sphere device are identifying each other. This is demonstrated below, where we first establish a connection with Azure, then before a message is published, we check if the connection is still present.
 
 Establish an Azure Connection:
-![Estabish Azure Connection](media/EstablishConnectionToAzure.png)
+![Estabish Azure Connection](media/EstablishConnectionToAzure.PNG)
 
 Check for a connection:
-![Check For Connection Availability](media/CheckConnectionBeforeMessagePublished.png)
+![Check For Connection Availability](media/CheckConnectionBeforeMessagePublished.PNG)
 
 Through this Learn Module you have learned a small number of best practices to be able to develop your own embedded system.
