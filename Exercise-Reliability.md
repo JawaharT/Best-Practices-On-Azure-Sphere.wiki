@@ -1,6 +1,6 @@
 # Exercises for Reliability
 
-In general, these exercises use a variety of the topics discussed as part of the 'How: Reliability' section such as an example of writing simple test cases where appropriate.
+In general, these exercises use a variety of the topics discussed as part of the 'How: Reliability' section such as an example of writing simple test cases where appropriate and creating an enum for exit codes.
 
 ## Exercise one
 
@@ -46,11 +46,43 @@ int main(){
 
 ## Exercise two
 
-As part of exercise two, develop an IP Address validator program that takes a string and checks if a valid IP address is present. Using the following conditions for IPv4 IP Addresses:
+As part of exercise two, develop an enum for exit codes and use them for a brief section of an Azure Sphere project.
 
-- Form of X<sub>1</sub>.X<sub>2</sub>.X<sub>3</sub>.X<sub>4</sub> 
-- Where each X<sub>number</sub> is between 0 and 255
+```c
+// Create your exit code enum here
 
-The input for this string can come from the cloud and be used to check on an embedded system.
+
+/// <summary>
+///     Main entry point for this application.
+/// </summary>
+int main(int argc, char* argv[]) {
+    Log_Debug("Application Started.\n");
+    dx_registerTerminationHandler();
+
+    if (!dx_configParseCmdLineArguments(argc, argv, &dx_config)) {
+        // Add an potential exitcode here
+
+    }
+
+    // Create and open peripherals for button poll timer, button GPIO and epoll
+    if (InitPeripheralsAndHandlers() != 0) {
+        // Add an potential exitcode here
+
+    }
+
+    // Use epoll to wait for events and trigger handlers, until an error
+    while (!dx_isTerminationRequired()) {
+        int result = EventLoop_Run(dx_timerGetEventLoop(), -1, true);
+        if ((WaitForEventAndCallHandler(epollFd) != 0) || (result == -1)) {
+
+            // Add an potential exitcode here
+
+	    ClosePeripheralsAndHandlers();
+	}
+    }
+
+    return 0;
+}
+```
 
 For a version of the correct solutions to both exercises and explanations [click here](Solution-Reliability).
