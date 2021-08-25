@@ -4,7 +4,25 @@ This section is devised to show how you can better optimise your code for the ef
 
 ## Pointers and References
 
-Important to understand this concept as it forms the basics of C language. A pointer is an object that stores a memory address. References on the other hand refer to existing variables by another name, sharing the same memory address as the existing variable but also using its own stack space but this is not possible in C. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator. The main purpose behind using a pointer is to save memory space and in return execute programs faster, this is important to keep in mind especially for embedded systems. 
+The stack is a specific area of the RAM where a program stores temporary data from the execution of code blocks. Data is statically allocated through the "Last in, First out" doctrine. The types of data stored include return addresses, function arguments, and local variables. An overflow situation will arise if the stack size is not large enough to support the code executed (overflow is discussed in a later section). the heap is for dynamically generated memory that is also part of the RAM. The data stored here is typically for information that is required by multiple parts of the program (transient data objects).
+
+Heap:
+|Advantages|Disadvantages|
+|---|---|
+|Allows access to variable globally|Can complicate memory management|
+|No limit on memory size|In general, has a slower execution time than the stack|
+|More flexible than the stack|Manually release memory leading to memory leaks|
+
+Stack:
+|Advantages|Disadvantages|
+|---|---|
+|Last in first out doctrine not possible for other data structures (arrays, linkedlists)|Too many objects can risk stack overflow|
+|Automatically destroyed local variable once returned|Random access not possible|
+|Unresizable arrays|Variable storage is overwritten, can lead to undefined behaviour inside a program|
+
+Important to understand this concept as it forms the basics of C language. A pointer is a variable that stores a memory address. References on the other hand refer to existing variables by another name, sharing the same memory address as the existing variable but also using its original stack space. A reference is a valid pointer whereas a pointer does not have to be valid. Referencing is not possible in C, but it is useful to understand the concept. De-referencing refers to the access of the value for a memory address that the pointer stores using the * operator. The main purpose of using a pointer is to save memory space (a compact memory footprint), it is also the best way to access memory that has not been allocated yet, and in return, they can increase execution time (compared to the equivalent of not using pointers), when high performance is also a requirement, this is important to keep in mind especially for embedded systems.
+
+But remember the more pointers that are used, the more complex the program becomes which will increase the difficulty of maintenance if the application becomes broken.
 
 Example 1: Common Mistakes and how to use Pointers in arrays
 
@@ -22,7 +40,7 @@ void main() {
     ab = a; // Error 
 
     // &a is an address but *ab is not 
-    ab = &a; // Error
+    *ab = &a; // Error
 } 
 ```
 
@@ -66,7 +84,7 @@ void main(){
 } 
 ```
 
-But for large-sized arrays, this can become problematic inside embedded systems that do not have the memory size available. In addition, we can use pointers to access array elements because array variables during compilation are converted to pointers in most cases. There are two main cases whereby this may not occur: 
+All embedded systems will be able to store this array in memory and execute the loop. But the amount of memory used for the array will depend on the type of application and the memory available. In addition, we can use pointers to access array elements because array variables during compilation are converted to pointers in most cases. There are two main cases whereby this may not occur: 
 
 - Array is used as an argument to the sizeof operator 
 
@@ -81,7 +99,7 @@ The ideal way to access the contents of an array using a pointer:
 
 void main() { 
 
-// Initalise an array 
+  // Initalise an array 
   int general_array[5] = {0, 1, 2, 3, 4}; 
 
   // general_pointer is assigned the address of the second element 
@@ -92,8 +110,9 @@ void main() {
   printf("*(general_pointer+1) = %d", *(general_pointer+1)); // Prints 2 
 }
 ```
+There may be a situation when you want to maintain an array, this is where the use of pointers is appropriate because as mentioned above they can help with compacting memory, specifically if general_array is used in multiple parts of the program it is best to refer to it as a pointer rather than creating a copy of the array each time of use.
 
-Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. If this occurs during the development of your program, you can use debuggers inside Visual Studio or Visual Studio Code to backtrack and find the memory issue. This is because they can cause complete crashes if not fixed appropriately.
+Beginners are weary of common run-time errors such as segmentation violations like ‘segmentation fault’, these occur when the program attempts to access memory that is not allowed to use. If this occurs during the development of your program, you can use debuggers inside Visual Studio or Visual Studio Code to backtrack and find the memory issue. This can be through placing breakpoints in suspected areas in conjunction with the use of the diagnostic tool (explained below) to specifically track Azure Sphere memory and watch for any sudden memory use spikes to narrow down the location of the problem. This is because they can cause complete crashes if not fixed appropriately.
 
 
 ## Heap Management
@@ -145,9 +164,11 @@ int main(void) {
 }
 ```
 
-In general, it is always common to allocate memory (malloc) manually upfront. As well as a free the number variable before the system shut down or if it should never be used again, and as good practice should be set to NULL if it is ever used again an access violation exception crash will occur and can be easily fixed during development. Both programs look and run very similarly but the unideal way reflects how easy it is to manage memory poorly. 
+In general, it is always common to define all memory (malloc) and hardware used by the device upfront. This is to avoid leaks and reduce the time for memory allocation. But depending on your application you may also need dynamic memory. Malloc is required if you need to allocate objects that exist beyond the lifetime of the current execution block. As well as a free the number variable before the system shut down or if it should never be used again, and as good practice should be set to NULL if it is ever used again an access violation exception crash will occur and can be easily fixed during development. Both programs look and run very similarly but the unideal way reflects how easy it is to manage memory poorly.
 
-The built-in malloc function is used to allocate variable space inside the heap, if the number returns a NULL pointer and sets errno to EN0MEM and crashes if malloc fails, if successful on the other hand, the value is assigned and the program can continue as normal. The freeing of allocated memory inside the heap is performed similarly to checking if the initialisation was successful through the use of an if statement. In addition, it also acts as a check if the heap becomes corrupted.
+The built-in malloc function is used to allocate variable space inside the heap, if the number returns a NULL pointer, sets errno to EN0MEM, and crashes the application if malloc fails. Then it is up to the developer to handle the next steps. If successful on the other hand, the value is assigned and the program can continue as normal. The freeing of allocated memory inside the heap is performed similarly to checking if the initialisation was successful through the use of an if statement. In addition, it also acts as a check if the heap becomes corrupted.
+
+The advantage of malloc is that you can manually allocate as much available heap memory as possible but this is not possible in the stack as there is a fixed size limit. However, a disadvantage of malloc is the prospect of memory leaks, if you fail to free the memory from malloc at the end of its use, typically during application or system exit.
 
 ### Overview of Visual Studio Memory Management Diagnostic Tool
 
@@ -170,7 +191,7 @@ Once you 'Step Over' again, the memory can be seen to be successfully freed with
 
 ![Memory Freed](media/FreedMemory.png)
 
-This example is designed to show that Visual Studio IDE provides the diagnostics tool to help debug any memory issues as well as highlight the importance of memory as it becomes very difficult to manage memory for embedded applications.
+This example is designed to show that Visual Studio IDE provides the diagnostics tool to help view locals/autos and the memory used inside an Azure Sphere. This debugging tool will help you step through your program to find any potential memory issues that occur as well as highlight the importance of memory as it becomes very difficult to manage for embedded applications.
 
 ## Speed optimisation better than size optimisation
 
