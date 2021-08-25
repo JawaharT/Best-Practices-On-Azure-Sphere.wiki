@@ -46,9 +46,12 @@ int main(){
 
 ## Exercise two
 
-As part of exercise two, develop an enum for exit codes and use them for a brief section of an Azure Sphere project.
+As part of exercise two, develop an enum for exit codes and use them inside a brief section of an Azure Sphere project as shown below:
 
 ```c
+static volatile sig_atomic_t terminationRequired = false;
+static volatile sig_atomic_t _exitCode = 0;
+
 // Create your exit code enum here
 
 
@@ -71,7 +74,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Use epoll to wait for events and trigger handlers, until an error
-    while (!dx_isTerminationRequired()) {
+    while (!terminationRequired) {
         int result = EventLoop_Run(dx_timerGetEventLoop(), -1, true);
         if ((WaitForEventAndCallHandler(epollFd) != 0) || (result == -1)) {
 
