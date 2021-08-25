@@ -1,5 +1,7 @@
 ## Introduction
 
+Reliability can be considered to be performing consistently and be relied on to be accurate, from the amount of memory used to power management across a period of time. 
+
 For a system to be reliable, it has to be consistent in its functionality for a period of time. In embedded system development, this period of time is usually for multiple years. Traditional devices such as home thermostats are difficult and expensive to upgrade in the same consistency as smartphones. Also, there are environmental concerns associated with frequent upgrades due to the issues of old electronics disposal, these include: 
 
 - Heavy metals such as Mercury, Lead, Beryllium, and Cadmium found in PCBs can pollute groundwater if disposed of incorrectly 
@@ -20,7 +22,7 @@ To reliably take advantage of Azure Sphere and write C that can last a long time
 
 - Perform software and hardware tests such as static code analysis and multimeter tests to make sure your connected electronics work before development begins
 
-These can help keep hardware run longer also assist in keeping components last
+These can help keep hardware run longer also assist in keeping components last.
 
 To keep an embedded system reliable for as long as possible it is important as a developer to find and create appropriate timeslots for updates to:
 - Latest version of Azure Sphere SDK, to keep it as secure as possible
@@ -38,6 +40,14 @@ To keep an embedded system reliable for as long as possible it is important as a
 - Obtain run-time telemetry to remotely diagnose any devices
 
 - Also it is ideal to update devices in the field to fix existing or to provide new functionality
+
+Developers can make reliable systems by:
+
+- Including telemetry
+
+- Perform tests
+
+- Power management
 
 ## What are Watchdog Timers?
 
