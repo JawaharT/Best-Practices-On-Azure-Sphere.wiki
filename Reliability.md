@@ -14,7 +14,7 @@ Therefore, it is important to be able to keep your devices as long as possible t
 
 To reliably take advantage of Azure Sphere and write C that can last a long time which is important for IoT and Edge devices. Here are some C related best practices for your next project:
 
-- Create an Enum for exitcodes for debugging purposes as well as any potential errors that may occur in the future once deployed. This can also be used as a plan to make sure any possible error that could occur be handled appropriately
+- Create an Enum for exitcodes for debugging purposes as well as any potential errors that may occur in the future once deployed. This can also be used as a plan to make sure any possible error that could occur be handled appropriately (easy for troubleshooting). There are pre-defined exit codes as Standard in C such as '0' for Success.
 
 - It is ideal to use as many static and constants as possible and avoid dynamic variables
 
