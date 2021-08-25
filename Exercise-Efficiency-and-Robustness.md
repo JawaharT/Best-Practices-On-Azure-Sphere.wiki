@@ -1,5 +1,7 @@
 # Exercises for Efficiency and Robustness
 
+In general, these exercises use a variety of the topics discussed as part of the 'How: Efficiency and Robustness' section such as an example of memory overflows and the use of pointers. 
+
 ## Exercise one
 
 In this exercise we will develop a simple Fibonacci program that asks for a number (index) from the user and shows the Fibonacci sequence up until that index (i.e., 4 as input would yield: 0 1 1 2). This exercise is not directly related to embedded systems but this exercise is used to illustrate the use of arrays and buffer overflows which is explained in a greater discussion below:
