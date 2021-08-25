@@ -2,7 +2,7 @@
 
 ![Azure Sphere Platform Components](media/azure-sphere-components.png)
 
-Azure Sphere is a high-level embedded system platform developed by Microsoft for IoT development. The platform is built on a security-first approach, the Azure Sphere components are listed here:
+Azure Sphere is an embedded system platform developed by Microsoft for IoT development. The platform is built on a security-first approach, the Azure Sphere components are listed here:
 
 - Microcontroller unit (MCU)
 - Security Service for Authentication, Update, and Failure Reporting
@@ -50,9 +50,10 @@ The setup steps are available here: [Azure Sphere claim of device](https://docs.
 
 
 # Azure Sphere Beginner Basics
+Azure Sphere projects are built using the CMake build system.
 
 ## What is CMake?
-CMake is a cross-platform software for build automation of compiler-independent systems. It is traditionally used to build files for systems that do not run typical operating systems such as Windows, Linux, or macOS.
+CMake is a cross-platform open-source software for build automation of compiler-independent systems. It is used to control the software compilation process using the compiler-independent configuration files and generate makefiles for the compiler environment of Azure Sphere. It is traditionally used to build files for systems that do not run typical operating systems such as Windows, Linux, or macOS.
 
 ## What is the structure of an Azure Sphere high-level application?
 In any Azure Sphere application, it is important to include these files:
@@ -61,7 +62,7 @@ In any Azure Sphere application, it is important to include these files:
 |---|---|
 |CMakeLists.txt|Defines instructions for source files to be placed inside project root directory|
 |launch.vs.json|Defines debugger which generated during launch|
-|app-manifest.json|Defines web app credentials, important when connecting to Azure IoT Central/Hub|
+|app-manifest.json|It is a list that contains the hardware components (e.g. I2C and GPIO) and the list of endpoints for board communication|
 |CMakeFiles|Defines Azure Sphere extensions to CMake|
 |CMakeCache.txt|A configuration file created as a result of the build from CMakeLists.txt|
 
@@ -71,7 +72,7 @@ C files contain the source code written by the developer whereas h files are pre
 ## What happens after "Start with debugging" is enabled?
 - Project is built using CMakeLists.txt to create the files for Azure Sphere to run
 - CMake decides if a new build is necessary if so, the result can be seen in the output window
-- A new Docker Image (a container for all the project's dependencies) is created before deploying it to the board
+- A new .imagepackage file with a unique image ID is created, which is the combination of the metadata of the build process and Docker image
 - Output can then be displayed inside the IDE Debug Console window i.e, Log_Debug or snprintf comments can also be viewed
 
 ## What happens after "Start without debugging" is enabled?
