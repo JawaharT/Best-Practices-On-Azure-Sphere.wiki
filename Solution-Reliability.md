@@ -71,75 +71,51 @@ As you can see above, these tests have shown the problems with the program which
 ## Solution to exercise two
 
 ```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+static volatile sig_atomic_t terminationRequired = false;
+static volatile sig_atomic_t _exitCode = 0;
 
-int main() {
-    char ip4_address[20] = "124.12.45.123";
-    char *remaining;
-    int current_index_split = 0;
-    
-    remaining = strtok(ip4_address, ".");
-    while (remaining != NULL) {
-      int converted_remaining = atoi(remaining);
-      if(!((converted_remaining >= 0) && (converted_remaining <= 255))){
-          printf("A valid IPv4 address is not present.");
-          return 0;
-      }
-      remaining = strtok(NULL, ".");
-      current_index_split++;
+// Create your exit code enum here
+typedef enum {
+    ExitCode_Invalid_Cmd_Args = 1,
+    ExitCode_Unable_To_Open_Peripherals = 2,
+    ExitCode_EventLoop_Error = 3
+} exit_codes;
+
+/// <summary>
+///     Main entry point for this application.
+/// </summary>
+int main(int argc, char* argv[]) {
+    Log_Debug("Application Started.\n");
+    dx_registerTerminationHandler();
+
+    if (!dx_configParseCmdLineArguments(argc, argv, &dx_config)) {
+        // Add an potential exitcode here
+        _exitCode = ExitCode_Invalid_Cmd_Args;
+        terminationRequired = true;
     }
-    
-    if(current_index_split > 4){
-        printf("A valid IPv4 address is not present.");
-    }else{
-        printf("A valid IPv4 address is present.");
-    }
-    return 0;
+
+   // Create and open peripherals for button poll timer, button GPIO and epoll
+   if (InitPeripheralsAndHandlers() != 0) {
+       // Add an potential exitcode here
+       _exitCode = ExitCode_Unable_To_Open_Peripherals;
+       terminationRequired = true;
+   }
+
+   // Use epoll to wait for events and trigger handlers, until an error
+   while (!terminationRequired) {
+       int result = EventLoop_Run(dx_timerGetEventLoop(), -1, true);
+       if ((WaitForEventAndCallHandler(epollFd) != 0) || (result == -1)) {
+
+           // Add an potential exitcode here
+	   _exitcode = ExitCode_EventLoop_Error;
+           terminationRequired = true;
+
+           ClosePeripheralsAndHandlers();
+       }
+   }
+   
+   return 0;
 }
 ```
 
-Output for "124.12.45.123":
-
-```console
-A valid IPv4 address is present.
-```
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-int main() {
-    char ip4_address[20] = "124.123.452.123";
-    char *remaining;
-    int current_index_split = 0;
-    
-    remaining = strtok(ip4_address, ".");
-    while (remaining != NULL) {
-      int converted_remaining = atoi(remaining);
-      if(!((converted_remaining >= 0) && (converted_remaining <= 255))){
-          printf("A valid IPv4 address is not present.");
-          return 0;
-      }
-      remaining = strtok(NULL, ".");
-      current_index_split++;
-    }
-    
-    if(current_index_split > 4){
-        printf("A valid IPv4 address is not present.");
-    }else{
-        printf("A valid IPv4 address is present.");
-    }
-    return 0;
-}
-```
-
-Output for "124.123.452.123":
-
-```console
-A valid IPv4 address is not present.
-```
-
-The ip4_address variable is used to show how you can verify an IP address coming in from a cloud stream inside your embedded system. As you can see through the use of strtok to split the address with a period as a delimiter. This allows checking each X<sub>number</sub> before moving on to the next X<sub>number</sub>. Once all are checked we can confirm if an IP address in the form of IPv4 is present.
+This is exercise is to demonstrate how to effectively create and use an exitcode enum inside an Azure Sphere project. This can be extended throughout an application and can have as many as 49 user defined exit codes. There are C standard exit codes to keep in mind which in turn keeps troubleshooting more straightforward as discussed previously in the 'How: Reliability' section.
