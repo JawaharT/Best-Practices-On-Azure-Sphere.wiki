@@ -4,7 +4,7 @@ This section is devised to show how you can better optimise your code for the ef
 
 ## Pointers and References
 
-The stack is a specific area of the RAM where a program stores temporary data from the execution of code blocks. Data is statically allocated through the "Last in, First out" doctrine. The types of data stored include return addresses, function arguments, and local variables. An overflow situation will arise if the stack size is not large enough to support the code executed (overflow is discussed in a later section). the heap is for dynamically generated memory that is also part of the RAM. The data stored here is typically for information that is required by multiple parts of the program (transient data objects).
+The stack is a specific area of the RAM where a program stores temporary data from the execution of code blocks. Data is statically allocated through the "Last in, First out" doctrine. The types of data stored include return addresses, function arguments, and local variables. An overflow situation will arise if the stack size is not large enough to support the code executed (overflow is discussed in a later section). The heap is for dynamically generated memory that is also part of the RAM. The data stored here is typically for information that is required by multiple parts of the program (transient data objects).
 
 Heap:
 |Advantages|Disadvantages|
@@ -195,7 +195,7 @@ This example is designed to show that Visual Studio IDE provides the diagnostics
 
 ## Speed optimisation better than size optimisation
 
-It is important to optimise your code because it will improve code quality and efficiency. But balancing it without compromise to code readability and performance (more on this in a later section). The best way to start optimising involves writing a solution that works first then it can be re-written smaller with a more memory-efficient algorithm (optimisation). This involves performing more operations with the minimum amount of memory usage required. The compiler in Azure Sphere contains optimisations flags. Once turned on they make the compiler attempt to improve performance at the compile-time expense. The optimisation is completed by the compiler's knowledge of the program. 
+Optimisation does not impact code quality because concise code can still produce errors. Code quality is considered to be both meeting requirements of a project as well as free from defects. The best way to start optimising involves writing a solution that works first then it can be re-written smaller with a more memory-efficient algorithm (optimisation). This involves performing more operations with the minimum amount of memory usage required. The compiler in Azure Sphere contains optimisations flags. Once turned on they make the compiler attempt to improve performance at the compile-time expense. The optimisation is completed by the compiler's knowledge of the program. 
 
 In most cases, it is important to minimise work inside loops by using as many constants as possible. The best function to optimise for speed is to factorise the loop counter and store it as a temporary constant. This can dramatically speed up calculations inside loops as well as making sure RAM usage is minimal. But since the example provided is small, the compiler will probably optimise the code anyway. 
 
@@ -227,10 +227,11 @@ Ideal Way:
 
 void main(void){
     const int size = 100;
+    const float multiple = (99 % 2) + 1;
     int arr[size];
 
     for(int counter = 0; counter < size; ++counter){
-        arr[counter] = ((99 % 2) + 1) * counter;
+        arr[counter] = (multiple) * counter;
         printf("%d\n", arr[counter]);
     }
 }
@@ -238,9 +239,9 @@ void main(void){
 
 ## Handling hardware interrupts and polling
 
-Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Polling is a software operation where the SoC of an embedded system waits until an external device has responded for a specific duration of time (initialised by a timer).
+Interrupts is a hardware mechanism to communicate to the CPU that attention for an external I/O peripheral is required through an interrupt signal. Polling is a software operation that reads the state of a connected system and acts on it, this could be software or hardware. For example, waiting for an external button to be pressed for a specific duration of time.
 
-Desktop Application Interrupts are tasks handled by low-level parts of the operating system. They then are queued before being called by the OS before analysed by the application. Interrupts wait for any hardware response, unlike polling. However, the development of Azure Sphere applications does not have access to hardware-based interrupts, so all external devices are handled by polling.
+Desktop Application Interrupts are tasks handled by low-level parts of the operating system. They then are queued before being called by the OS before analysed by the application. Interrupts wait for any hardware response, unlike polling. However, the development of high-level Azure Sphere applications needs to poll for GPIO states but real-time applications can use GPIO interrupts.
 
 Example 4: Example Timer for polling buttons on Azure Sphere AVNET MT3620 Board
 
