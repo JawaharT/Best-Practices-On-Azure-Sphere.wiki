@@ -41,14 +41,6 @@ To keep an embedded system reliable for as long as possible it is important as a
 
 - Also it is ideal to update devices in the field to fix existing or to provide new functionality
 
-Developers can make reliable systems by:
-
-- Including telemetry
-
-- Perform tests
-
-- Power management
-
 ## What are Watchdog Timers?
 
 These are simple countdown timers after a specific time interval has elapsed inside the SOC, if the board has gone beyond its intended usage. For example, if the program has executed incorrectly, corrupted data or memory. Watchdog Timers can also be useful to detect software anomalies and automatically reset the board if any are detected, especially if the hardware is used in harsh environments. 
