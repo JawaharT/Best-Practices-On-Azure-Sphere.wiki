@@ -1,5 +1,7 @@
 # Exercises for Performance
 
+In general, these exercises use a variety of the topics discussed as part of the 'How: Performance' section such as an example of using a built-in function and an Azure Sphere based exercise.
+
 ## Exercise one
 
 In the first exercise, we will create a program that will check if a sequence is alphanumeric. To find out what an alphanumeric character is [click here](https://en.wikipedia.org/wiki/Alphanumeric). 
