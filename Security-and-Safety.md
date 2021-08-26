@@ -22,7 +22,7 @@ The Azure Sphere platform has many features to protect devices connected to a Te
 - Containerised software, all programs developed is run on a Docker Container once uploaded onto a board which will help minimise dependencies as part of Dynamic Compartments
 - Secure Boot onto the OS of the board to view outputs or the debug console
 - Frequent Azure Sphere OS security updates by Microsoft as part of the Renewable Security aspect
-- Flash (storage) Space is locked once the ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program
+- Flash (storage) Space is locked but still mutable for the application to run once the ‘cloud-test’ command is enabled which will ensure the board cannot be overwritten with another program 
 - Hardware Firewalls to keep individual components safe from attacks as part of Dynamic Compartments
 
 
@@ -38,6 +38,8 @@ There are multiple ways to secure IoT devices here are some:
 - Certificates to validate other systems connected
 
 ### Data input validation
+
+Fuzz testing can also be performed which is a technique to provide invalid, random, or unexpected data as inputs. The program is run with these inputs and is monitored for exceptions, crashes, and memory leaks. This can then be used to improve the program for various scenarios that may have no been foreseen previously during development. An example is similar to the one below but is automated.
 
 It is important in C to distinguish between data types and bounds checking as seen below especially when using printf function to prevent buffer overflows (keep within the buffer space). The below example presents the ideal data input validation scheme to check if a string contains a valid four-digit code. It incorporates the use of the best practices described. The current_code variable represents a user input from keypad.
 
