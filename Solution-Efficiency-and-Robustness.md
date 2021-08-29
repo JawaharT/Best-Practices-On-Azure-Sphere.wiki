@@ -100,7 +100,7 @@ This is an overview of the issues that have been solved:
 - The first task of reading the angular rate involves using memset, to set a section of memory with the size of three times int16 to store the raw data from the onboard gyroscope, the next line returns the sensor data in 16-bit word in two’s complement which is then stored in the previous memset for calibration purposes
 - The second task involves completing the while case, making sure to correctly validate all three axes of rotation and that 0.7 is the minimum, if not then the angular rates are calculated again, in a later section you will understand the importance of data validation as purpose of this task
 
-Solution to exercise 3:
+## Solution to exercise 3
 
 ```c
 #include <stdio.h>
