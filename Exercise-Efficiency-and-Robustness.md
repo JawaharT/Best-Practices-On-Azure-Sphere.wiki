@@ -79,6 +79,7 @@ do {
     // Task 2: If the angular values after applying the offset are not 0.7 or less, then do perform again!
 } while ();
 ```
+## Exercise three
 
 In this third exercise, we will develop a program to add numbers using pointers and compare them with the localised version. The code below is incomplete, the commented notes will provide guidance on tasks to complete this exercise.
 
